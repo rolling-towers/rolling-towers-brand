@@ -1,0 +1,11 @@
+/* Tabs and segmented controls. Custom controls, never native selects. */
+.bk-tabs { display: flex; gap: 4px; padding: 4px; border-radius: var(--bk-radius-md); background: var(--bk-surface-soft); overflow-x: auto; scrollbar-width: none; max-width: 100%; }
+.bk-tab {
+  flex: none; border: 0; background: none; cursor: pointer; white-space: nowrap; min-height: 36px;
+  font-family: var(--bk-font-head); font-weight: var(--bk-font-weight-semibold); font-size: 14px; color: var(--bk-text-muted-small);
+  padding: 8px 14px; border-radius: var(--bk-radius-sm); transition: background var(--bk-motion-duration-fast), color var(--bk-motion-duration-fast), box-shadow var(--bk-motion-duration-fast);
+}
+.bk-tab:hover { color: var(--bk-text-title); }
+.bk-tab[aria-selected="true"], .bk-tab[aria-pressed="true"] { background: var(--bk-surface-card); color: var(--bk-text-title); box-shadow: var(--bk-shadow-soft); }
+.bk-tab[disabled] { opacity: .55; cursor: default; }
+.bk-tab .bk-tab-count { font-family: var(--bk-font-mono); font-size: var(--bk-font-size-micro); color: var(--bk-text-muted-small); margin-left: 6px; }

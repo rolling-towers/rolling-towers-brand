@@ -1,0 +1,10 @@
+/* Source CSS for this block, original class names. Colors come from tokens unless noted. */
+.n-kpi4{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+@media (max-width:1000px){.n-kpi4{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media (max-width:520px){.n-kpi4{grid-template-columns:minmax(0,1fr)!important}}
+.n-quote{margin:var(--bk-space-2xl) 0 0;padding:var(--bk-space-xl) 0 0;border-top:1px solid var(--bk-border-line);display:grid;gap:var(--bk-space-sm);max-width:1040px}
+.n-quote blockquote{margin:0;font-family:var(--bk-font-quote);font-weight:400;font-size:clamp(19px,1.6vw,23px);line-height:1.45;letter-spacing:0;max-width:980px;color:var(--bk-text-title);text-wrap:pretty}
+.n-quote blockquote i{font-style:normal}
+.n-quote figcaption{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+.n-q-who{font-family:var(--bk-font-head);font-weight:var(--bk-font-weight-bold);font-size:var(--bk-font-size-lead,18px);color:var(--bk-char-a-strong)}
+@media (max-width:420px){.n-quote blockquote{font-size:19px}}

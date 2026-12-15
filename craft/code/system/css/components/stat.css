@@ -1,0 +1,5 @@
+/* Stats row: var(--bk-font-head) figures with tabular numerals. Story before metric; no metrics in hero copy. */
+.bk-stat { display: grid; gap: 4px; }
+.bk-stat-n { font-family: var(--bk-font-head); font-weight: var(--bk-font-weight-extrabold); font-size: var(--bk-font-size-stat); line-height: 1; color: var(--bk-text-title); font-variant-numeric: tabular-nums; }
+.bk-stat-l { font-size: var(--bk-font-size-small); color: var(--bk-text-muted-small); }
+@media (max-width: 560px) { .bk-stat-n { font-size: 34px; } }

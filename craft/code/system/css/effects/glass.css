@@ -1,0 +1,25 @@
+/* Frosted glass panel with soft color blobs behind it. Story and Brief. */
+.bk-glass {
+  background: var(--bk-surface-glass); border: 1px solid color-mix(in srgb, var(--bk-white) 85%, transparent); border-radius: var(--bk-radius-xl);
+  -webkit-backdrop-filter: blur(22px) saturate(1.4); backdrop-filter: blur(22px) saturate(1.4); box-shadow: var(--bk-shadow-glass);
+}
+.bk-blobs { position: relative; isolation: isolate; }
+.bk-blob { position: absolute; z-index: -1; width: 38%; aspect-ratio: 1; border-radius: 50%; filter: blur(60px); opacity: .55; pointer-events: none; background: var(--bk-blob, var(--bk-char-a-soft)); }
+.bk-blob:nth-child(1) { left: -6%; top: -18%; }
+.bk-blob:nth-child(2) { right: 4%; top: 10%; --bk-blob: var(--bk-char-c-soft); }
+.bk-blob:nth-child(3) { left: 34%; bottom: -24%; --bk-blob: var(--bk-char-b-soft); }
+
+/* Glass controls (Jose, 2026-12-02): every menu and control uses the glass effect. Navigation bars, segmented switches,
+   map view switches, event chips, zoom buttons and tooltips. The selected option takes the color of what it selects. */
+.bk-glass-ctl {
+  background: var(--bk-surface-glass); border: 1px solid color-mix(in srgb, var(--bk-white) 85%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5); box-shadow: var(--bk-shadow-glass);
+}
+[data-bk-theme="dark"] .bk-glass-ctl, .dark .bk-glass-ctl { border-color: var(--bk-border-line); }
+.bk-seg { display: inline-flex; gap: 2px; padding: 4px; border-radius: var(--bk-radius-pill); }
+.bk-seg > button { border: 0; background: none; cursor: pointer; padding: 8px 14px; border-radius: var(--bk-radius-pill); font-family: var(--bk-font-head); font-weight: var(--bk-font-weight-semibold); font-size: 13px; color: var(--bk-text-muted-small); transition: background var(--bk-motion-duration-fast), color var(--bk-motion-duration-fast), box-shadow var(--bk-motion-duration-fast); }
+.bk-seg > button[aria-pressed="true"], .bk-seg > button.is-on { background: var(--bk-surface-card); color: var(--bk-text-title); box-shadow: var(--bk-shadow-soft); }
+.bk-seg > button:focus-visible, .bk-glass-chip:focus-visible { outline: 2px solid var(--bk-focus-ring); outline-offset: 2px; }
+.bk-glass-chip { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: var(--bk-radius-pill); cursor: pointer; font-family: var(--bk-font-head); font-weight: var(--bk-font-weight-semibold); font-size: 13.5px; color: var(--bk-text-link); transition: transform var(--bk-motion-duration-fast); }
+.bk-glass-chip:hover { transform: translateY(-1px); }
+.bk-glass-nav { position: sticky; top: 0; z-index: 40; border-width: 0 0 1px; border-radius: 0; }

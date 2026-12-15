@@ -1,0 +1,40 @@
+/* Source CSS for this block, original class names. Colors come from tokens unless noted. */
+.b-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--bk-space-lg);counter-reset:st}
+.b-step{position:relative}
+.b-step .b-n{font-family:var(--bk-font-mono);font-size:var(--bk-font-size-caption);color:var(--bk-text-link);letter-spacing:var(--bk-font-tracking-mono)}
+.b-ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.b-carriers{display:flex;flex-wrap:wrap;gap:var(--bk-space-xs);align-items:center}
+@media (max-width:1000px){.b-moments,.b-steps,.b-time{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.b-moments,.b-steps,.b-time{grid-template-columns:minmax(0,1fr)}}
+.b-ic{stroke-width:1.5;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+.b-cue .b-ic{width:18px;height:18px;animation:bCue 2.2s var(--bk-motion-ease-out) infinite}
+.b-list--ic li .b-ic{width:19px;height:19px;flex:0 0 19px;margin-top:2px;color:var(--bk-icon-color,var(--bk-text-link))}
+.b-kpi-h .b-ic,.b-kpi-h .bk-kpi-ic{width:24px;height:24px;border-radius:7px;display:grid;place-items:center;color:var(--bk-m);background:var(--bk-m-tint);padding:4px}
+.b-mg-k .b-ic{width:15px;height:15px}
+.b-q-ic .b-ic{width:20px;height:20px}
+.b-g-lab .b-g-ic .b-ic{width:17px;height:17px}
+.b-vd-src .b-ic{width:44px;height:44px;padding:10px;border-radius:12px;color:var(--bk-text-link);background:color-mix(in srgb,var(--bk-glint) 14%,transparent);box-sizing:border-box}
+.b-vl-ic .b-ic{width:18px;height:18px;color:var(--bk-icon-color)}
+.b-vd-end .b-ic{width:18px;height:18px;flex:none;color:var(--bk-text-muted)}
+.b-vd-end--lf .b-ic{color:var(--bk-text-link)}
+.b-secx-pts .b-ic{width:20px;height:20px;color:var(--bk-icon-color);grid-row:span 2}
+.b-q-help .b-ic{width:16px;height:16px;flex:none;margin-top:2px;color:var(--bk-text-link)}
+.b-net-lab .b-ic,.b-net-glab .b-ic{width:18px;height:18px;color:var(--bk-text-link)}
+.b-net-kit .b-ic{width:13px;height:13px}
+.b-net-out .b-ic{width:18px;height:18px;flex:none;color:var(--bk-text-link)}
+.b-net-lab .b-ic{color:var(--z)}
+.b-net-grp > .b-net-glab .b-ic{color:var(--z)}
+.b-net-lf > .b-net-glab .b-ic{color:var(--z)}
+.b-net-ssid .b-vl-ic .b-ic,.b-net-out .b-ic{color:var(--z)}
+html[data-layout=open] .bk-grid--3,html[data-layout=ambient] .bk-grid--3,html[data-layout=open] .b-steps,html[data-layout=ambient] .b-steps,html[data-layout=open] .b-time,html[data-layout=ambient] .b-time,html[data-layout=open] .b-proof,html[data-layout=ambient] .b-proof{column-gap:var(--bk-space-2xl)}
+.n-chip .b-ic{width:17px;height:17px;color:var(--bk-m)}
+html[data-bk-theme=dark] .n-chip b,html[data-bk-theme=dark] .n-chip .b-ic{color:var(--bk-m-soft)}
+.n-hud-play .b-ic{width:14px;height:14px}
+.n-map-zoom .b-ic{width:16px;height:16px}
+.n-lens-ins .bk-kpi-ic .b-ic{width:15px;height:15px}
+.n-ex-reset .b-ic{width:14px;height:14px}
+.n-cta-b .b-ic{width:20px;height:20px}
+@media (max-width:560px){h2.n-h2l{font-size:19px!important}}
+@media (max-width:560px){h2.n-h2l .bk-gleam{display:inline!important;white-space:normal!important;-webkit-box-decoration-break:clone;box-decoration-break:clone}}
+@media (max-width:370px){h2.n-h2l{font-size:18px!important}}
+@keyframes bCue{0%,100%{transform:translateY(0);opacity:.6}50%{transform:translateY(5px);opacity:1}}

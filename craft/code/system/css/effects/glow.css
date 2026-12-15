@@ -1,0 +1,4 @@
+/* Live dot and soft breathing glow. One or two per view at most. */
+.bk-live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--bk-state-ok); box-shadow: 0 0 0 4px color-mix(in srgb, var(--bk-state-ok) 20%, transparent); animation: bk-pulse 2s ease-in-out infinite; animation-play-state: var(--bk-motion-loop); display: inline-block; }
+@keyframes bk-pulse { 50% { box-shadow: 0 0 0 8px color-mix(in srgb, var(--bk-state-ok) 0%, transparent); } }
+.bk-glow { box-shadow: 0 0 0 1px color-mix(in srgb, var(--bk-accent) 35%, transparent), 0 10px 36px color-mix(in srgb, var(--bk-accent) 16%, transparent); }

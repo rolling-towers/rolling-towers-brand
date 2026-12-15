@@ -1,0 +1,155 @@
+/* Source CSS for this block, lifted from {{URL}} (operadores #reunion), original class names.
+   Kept: every rule that reaches an element of the block or one of its own classes, with its media queries,
+   dark mode rules and keyframes. Colors are raw values and site variables, not brand tokens yet. */
+
+/* --- site variables this block reads --- */
+._44kqMG_root{--brand-ink:var(--bk-brand-ink);--primary:var(--bk-primary);--retired-gold:color-mix(in srgb, var(--bk-warn) 75%, white);--white:#fff;--line:var(--bk-line);--text:var(--bk-ink-deepest);--body:var(--bk-ink-body);--muted:var(--bk-ink-muted-strong);--display:var(--f-display), var(--bk-font-head);--shadow-soft:0 4px 16px color-mix(in srgb, var(--bk-primary) 7%, transparent);--shadow:0 14px 46px color-mix(in srgb, var(--bk-primary) 12%, transparent)}
+.bks-root{--brand-ink:var(--bk-brand-ink);--primary:var(--bk-primary);--retired-gold:color-mix(in srgb, var(--bk-warn) 75%, white);--white:#fff;--line:var(--bk-line);--text:var(--bk-ink-deepest);--body:var(--bk-ink-body);--muted:var(--bk-ink-muted-strong);--display:var(--f-display), var(--bk-font-head);--shadow-soft:0 4px 16px color-mix(in srgb, var(--bk-primary) 7%, transparent);--shadow:0 14px 46px color-mix(in srgb, var(--bk-primary) 12%, transparent)}
+:is(#root, #main, .bk-g){--primary:var(--bk-primary);--brand-ink:var(--bk-brand-ink);--retired-gold:color-mix(in srgb, var(--bk-warn) 75%, white);--white:#fff;--title:var(--bk-brand-ink);--body:var(--bk-ink-body);--muted:color-mix(in srgb, var(--bk-ink-muted-strong) 95%, white);--line:var(--bk-line);--shadow:0 14px 46px color-mix(in srgb, var(--bk-primary) 12%, transparent);--shadow-soft:0 4px 16px color-mix(in srgb, var(--bk-primary) 7%, transparent);--head:var(--f-display),var(--bk-font-head);--text:var(--f-body),var(--bk-font-text)}
+html[data-theme="dark"] :is(#root, #main, .bk-g){--brand-ink:color-mix(in srgb, var(--bk-char-a-strong) 40%, white);--white:color-mix(in srgb, var(--bk-brand-ink) 50%, black);--title:color-mix(in srgb, var(--bk-char-a-strong) 40%, white);--body:color-mix(in srgb, var(--bk-brand-ink) 30%, white);--muted:color-mix(in srgb, var(--bk-ink-body) 40%, white);--line:rgba(255,255,255,0.12)}
+html[data-theme="dark"]{--p-sede-t:color-mix(in srgb, var(--bk-ink-chart) 55%, black);--p-socio-t:color-mix(in srgb, var(--bk-char-b-soft) 25%, black);--p-op-t:color-mix(in srgb, var(--bk-ink-chart) 75%, black)}
+:root{--p-sede:color-mix(in srgb, var(--bk-char-a-soft) 75%, black);--p-sede-t:color-mix(in srgb, var(--bk-char-a-strong) 10%, white);--p-socio:color-mix(in srgb, var(--bk-char-b-soft) 65%, black);--p-socio-t:color-mix(in srgb, var(--bk-char-b-strong) 10%, white);--p-op:color-mix(in srgb, var(--bk-char-c-strong) 90%, white);--p-op-t:color-mix(in srgb, var(--bk-char-c-strong) 10%, white)}
+.sd2{--body:var(--bk-ink-body);--muted:color-mix(in srgb, var(--bk-ink-muted-strong) 95%, white);--line:var(--bk-line)}
+html[data-theme="dark"] .sd2{--body:color-mix(in srgb, var(--bk-brand-ink) 30%, white);--muted:color-mix(in srgb, var(--bk-ink-body) 40%, white);--line:rgba(255,255,255,0.12)}
+.KlOPYG_variable{--f-display:var(--bk-font-head)}
+.L62KkG_variable{--f-body:var(--bk-font-text)}
+
+/* --- rules --- */
+._44kqMG_root *{box-sizing: border-box;}
+:where(._44kqMG_root) :where(h1, h2, h3, h4, p, ul, ol, figure, blockquote, dl, dd){margin: 0px;}
+:where(._44kqMG_root) :where(ul, ol){padding: 0px; list-style: none;}
+:where(._44kqMG_root) :where(img, svg, video){max-width: 100%; height: auto; display: block;}
+:where(._44kqMG_root) :where(a){color: inherit; text-decoration: none;}
+:where(._44kqMG_root) :where(button){font: inherit; color: inherit; cursor: pointer;}
+:where(._44kqMG_root) :where(h1, h2, h3, h4){font-family: var(--display); color: var(--text); letter-spacing: -0.015em; text-wrap: balance; font-weight: 700; line-height: 1.14;}
+:where(._44kqMG_root) :where(p){text-wrap: pretty;}
+:where(._44kqMG_root) :where(b, strong){color: var(--text); font-weight: 700;}
+.bks-root *{box-sizing: border-box;}
+:where(.bks-root) :where(h1, h2, h3, h4, p, ul, ol, figure, blockquote, dl, dd){margin: 0px;}
+:where(.bks-root) :where(ul, ol){padding: 0px; list-style: none;}
+:where(.bks-root) :where(img, svg, video){max-width: 100%; height: auto; display: block;}
+:where(.bks-root) :where(a){color: inherit; text-decoration: none;}
+:where(.bks-root) :where(button){font: inherit; color: inherit; cursor: pointer;}
+:where(.bks-root) :where(h1, h2, h3, h4){font-family: var(--display); color: var(--text); letter-spacing: -0.015em; text-wrap: balance; font-weight: 700; line-height: 1.14;}
+:where(.bks-root) :where(p){text-wrap: pretty;}
+:where(.bks-root) :where(b, strong){color: var(--text); font-weight: 700;}
+.in-wrap{max-width: 1320px; margin: 0px auto; padding-left: max(20px,env(safe-area-inset-left,0px)); padding-right: max(20px,env(safe-area-inset-right,0px));}
+h2,h3{font-family: var(--head); color: var(--title); margin: 0px; text-wrap: balance; letter-spacing: -0.015em;}
+h2{font-size: clamp(27px, 3.3vw, 40px); line-height: 1.15; font-weight: 800;}
+h3{font-size: 18px; line-height: 1.3; font-weight: 700;}
+p{margin: 0px;}
+a{color: var(--primary);}
+svg.ic{width: 22px; height: 22px; flex: 0 0 auto;}
+.lead{font-size: 19px; max-width: 62ch;}
+.sec{padding-block: 92px;}
+.btn{display: inline-flex; align-items: center; gap: 9px; font-family: var(--head); font-weight: 600; font-size: 15px; border-radius: 10px; padding: 13px 22px; text-decoration: none; border: 0px; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s, background 0.2s;}
+.btn svg.ic{width: 18px; height: 18px;}
+.btn.primary{background: var(--primary); color: var(--white); box-shadow: color-mix(in srgb, var(--bk-primary) 25%, transparent) 0px 8px 22px;}
+.btn.primary:hover{background: var(--brand-ink);}
+.btn:hover{transform: translateY(-2px);}
+.btn:focus-visible{outline: 3px solid var(--retired-gold); outline-offset: 3px;}
+.rise{transition: transform 1s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 1s, filter 1s;}
+.js-anim .rise:not(.on){transform: translateY(34px); opacity: 0; filter: blur(6px);}
+.lead{max-width: 78ch;}
+p,.lead{text-wrap: pretty;}
+section.sec{overflow-x: clip;}
+:is(#root, #main, .bk-g) h2{text-wrap: balance;}
+@media (prefers-reduced-motion: reduce){
+.js-anim .rise:not(.on){transform: none; opacity: 1; filter: none;}
+}
+:where(:is(#root, #main, .bk-g)) :where(h4, ul, ol, figure, blockquote, dl, dd){margin: revert;}
+:where(:is(#root, #main, .bk-g)) :where(ul, ol){padding: revert; list-style: revert;}
+:where(:is(#root, #main, .bk-g)) :where(img, svg, video){display: revert; max-width: revert; height: revert;}
+:where(:is(#root, #main, .bk-g)) :where(a){color: revert; text-decoration: revert;}
+:where(:is(#root, #main, .bk-g)) :where(button){font: revert; color: revert; cursor: revert;}
+:where(:is(#root, #main, .bk-g)) :where(b, strong){font-weight: revert; color: revert;}
+:is(#root, #main, .bk-g) .btn:focus-visible{border-radius: 10px;}
+@media (max-width: 760px){
+.btn{text-align: center; max-width: 100%; box-sizing: border-box; justify-content: center !important;}
+}
+.ow-card[href^="/sedes"] .ow-ic,.ow-card[href$="#sedes"] .ow-ic{color: var(--p-sede) !important; background: var(--p-sede-t) !important;}
+.ow-card[href^="/socios"] .ow-ic,.ow-card[href$="#socios"] .ow-ic{color: var(--p-socio) !important; background: var(--p-socio-t) !important;}
+.ow-card[href^="/operadores"] .ow-ic,.ow-card[href$="#operadores"] .ow-ic{color: var(--p-op) !important; background: var(--p-op-t) !important;}
+#reunion .rn-grid{display: grid; grid-template-columns: minmax(0px, 0.85fr) minmax(0px, 1.15fr); gap: clamp(28px, 4vw, 64px); align-items: start;}
+#reunion .rn-copy{display: grid; gap: 16px; justify-items: start; padding-top: 8px;}
+#reunion .rn-copy h2,#reunion .rn-copy .lead{margin: 0px;}
+#reunion .rn-list{list-style: none; margin: 6px 0px 0px; padding: 0px; display: grid; gap: 12px;}
+#reunion .rn-list li{display: flex; gap: 10px; align-items: flex-start; font-size: 15.5px; line-height: 1.5;}
+#reunion .rn-list svg{flex: 0 0 auto; width: 18px; height: 18px; margin-top: 3px; color: color-mix(in srgb, var(--bk-char-c-strong) 90%, white);}
+#reunion .rn-alt{margin: 0px; font-size: 15px; color: var(--muted,color-mix(in srgb, var(--bk-ink-muted-strong) 95%, white));}
+#reunion .rn-alt a{font-weight: 600; color: var(--primary);}
+#reunion .rf{border-radius: 22px; padding: 24px 26px; border: 1px solid color-mix(in srgb, color-mix(in srgb, var(--bk-brand-ink) 90%, black) 10%, transparent); background: linear-gradient(170deg, #fff 60%, var(--bk-soft)); box-shadow: color-mix(in srgb, color-mix(in srgb, var(--bk-primary-deep) 50%, black) 35%, transparent) 0px 24px 50px -30px; display: grid; gap: 16px; min-width: 0px;}
+#reunion .rf-row{display: grid; grid-template-columns: 1fr 1fr; gap: 16px;}
+#reunion .rf-q{display: grid; gap: 8px; min-width: 0px;}
+#reunion .rf-l{font: 700 15px var(--head); color: var(--brand-ink);}
+#reunion .rf-l em{font-style: normal; color: var(--bk-char-brand-soft); margin-left: 3px;}
+#reunion .rf-opt{font: 500 12.5px var(--text,inherit); color: color-mix(in srgb, var(--bk-ink-muted) 85%, white); margin-left: 4px;}
+#reunion .rf input:not([type="checkbox"]){width: 100%; box-sizing: border-box; font: 400 16px var(--text,inherit); color: var(--brand-ink); background: #fff; border: 1.5px solid color-mix(in srgb, var(--bk-primary-deep) 15%, white); border-radius: 11px; padding: 10px 13px; resize: vertical;}
+#reunion .rf input:focus{outline: none; border-color: var(--primary); box-shadow: color-mix(in srgb, var(--bk-primary) 12%, transparent) 0px 0px 0px 4px;}
+#reunion .rf-chips{display: flex; flex-wrap: wrap; gap: 7px;}
+#reunion .rf-chip{font: 500 14px var(--text,inherit); color: var(--bk-ink-body); background: #fff; border: 1px solid color-mix(in srgb, var(--bk-primary) 15%, white); border-radius: 10px; padding: 7px 12px; cursor: pointer;}
+#reunion .rf-chip[aria-checked="true"]{font-weight: 600; color: #fff; background: linear-gradient(135deg, var(--bk-char-brand-soft), var(--bk-primary)); border-color: transparent;}
+#reunion .rf-e{font-size: 13px; color: color-mix(in srgb, var(--bk-bad) 95%, black);}
+#reunion .rf-e:empty{display: none;}
+#reunion .rf-q.bad .rf-chip{border-color: color-mix(in srgb, var(--bk-bad) 80%, white);}
+#reunion .rf-consent{display: grid; grid-template-columns: 22px 1fr; gap: 10px; align-items: start; font-size: 14px; line-height: 1.5; cursor: pointer;}
+#reunion .rf-consent input{width: 18px; height: 18px; margin: 2px 0px 0px; accent-color: var(--bk-primary);}
+#reunion .rf-hp{position: absolute !important; left: -9999px !important; height: 0px !important; opacity: 0 !important;}
+#reunion .rf-act{display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;}
+#reunion .rf-note{display: flex; gap: 8px; align-items: center; font-size: 13.5px; color: color-mix(in srgb, var(--bk-ink-muted) 85%, white);}
+#reunion .rf-note svg{width: 16px; height: 16px; color: color-mix(in srgb, var(--bk-char-c-strong) 90%, white);}
+@media (max-width: 900px){
+#reunion .rn-grid{grid-template-columns: minmax(0px, 1fr);}
+#reunion .rn-copy{position: static;}
+}
+@media (max-width: 560px){
+#reunion .rf{padding: 20px 16px;}
+#reunion .rf-row{grid-template-columns: minmax(0px, 1fr);}
+#reunion .rf-act .btn{width: 100%; justify-content: center;}
+}
+#reunion,#referencias{scroll-margin-top: 84px;}
+.sec{padding-block: 72px;}
+.lead{font-size: 18px;}
+.ow{display: grid; grid-template-columns: auto 1fr 1fr; gap: 16px; align-items: stretch; margin-top: clamp(32px, 4vw, 48px);}
+.ow-l{align-self: center; font: 700 13px var(--head); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); padding-right: 8px;}
+.ow-card{display: grid; grid-template-columns: 44px 1fr 22px; gap: 14px; align-items: center; text-decoration: none; color: var(--body); border-radius: 16px; padding: 16px 18px; border: 1px solid var(--line); background: linear-gradient(165deg, #fff 45%, color-mix(in srgb, var(--bk-accent) 10%, white)); box-shadow: var(--shadow-soft); transition: transform 0.3s, box-shadow 0.3s;}
+.ow-card.ow2c{background: linear-gradient(165deg, #fff 45%, color-mix(in srgb, var(--bk-measure-reach-strong) 10%, white));}
+.ow-card:hover{transform: translateY(-3px); box-shadow: var(--shadow);}
+.ow-ic{width: 44px; height: 44px; border-radius: 11px; background: var(--white); display: grid; place-items: center; color: var(--primary); box-shadow: var(--shadow-soft);}
+.ow-card b{display: block; font-family: var(--head); color: var(--brand-ink);}
+.ow-card small{display: block; font-size: 14px; line-height: 1.45;}
+.ow-ar{color: var(--primary); transition: transform 0.3s;}
+.ow-card:hover .ow-ar{transform: translateX(4px);}
+.ow-card:focus-visible{outline: var(--bk-accent) solid 3px; outline-offset: 3px;}
+.refs{margin-top: clamp(36px, 4vw, 56px); padding-top: 22px; border-top: 1px solid var(--line);}
+.refs h3{font: 700 15px var(--head); color: var(--brand-ink); margin: 0px 0px 10px;}
+.refs ol{margin: 0px; padding-left: 20px; display: grid; gap: 6px; font-size: 14px; line-height: 1.5; color: var(--muted);}
+.refs p{margin: 10px 0px 0px; font-size: 13px; color: color-mix(in srgb, var(--bk-ink-muted) 85%, white);}
+sup.rf{font-style: ; font-variant-ligatures: ; font-variant-caps: ; font-variant-numeric: ; font-variant-east-asian: ; font-variant-alternates: ; font-variant-position: ; font-variant-emoji: ; font-weight: ; font-stretch: ; font-size: ; font-family: ; font-optical-sizing: ; font-size-adjust: ; font-kerning: ; font-feature-settings: ; font-variation-settings: ; font-language-override: ; line-height: 0; margin-left: 1px;}
+#root .btn{border-radius: 999px; padding: 12px 20px; font-weight: 600; gap: 10px; transition: transform 0.2s, box-shadow 0.25s, background 0.25s, border-color 0.25s;}
+#root .btn.primary{background: linear-gradient(135deg, var(--bk-char-brand-soft) 0%, var(--bk-primary) 100%); border: 0px; color: #fff; box-shadow: color-mix(in srgb, var(--bk-primary) 75%, transparent) 0px 10px 24px -10px, rgba(255,255,255,0.22) 0px 1px 0px inset;}
+#root .btn.primary:hover{transform: translateY(-1px); box-shadow: color-mix(in srgb, var(--bk-primary) 85%, transparent) 0px 14px 30px -10px, rgba(255,255,255,0.22) 0px 1px 0px inset;}
+@media (max-width: 1100px){
+.ow{grid-template-columns: 1fr 1fr;}
+.ow-l{grid-column: 1 / -1;}
+}
+@media (max-width: 760px){
+.ow{grid-template-columns: minmax(0px, 1fr);}
+.sec{padding-block: 52px;}
+}
+@media (max-width: 440px){
+#root h2{font-size: 25px;}
+}
+:is(#root, #main) h2{font-size: clamp(24px, 2.3vw, 32px) !important; font-weight: 700 !important; line-height: 1.15 !important;}
+html[data-theme="dark"] #reunion .rn-alt{color: var(--muted,color-mix(in srgb, var(--bk-ink-body) 40%, white));}
+html[data-theme="dark"] #reunion .rf{border: 1px solid rgba(255,255,255,0.16); background: linear-gradient(170deg, color-mix(in srgb, var(--bk-brand-ink) 50%, black) 60%, color-mix(in srgb, var(--bk-ink-chart) 60%, black)); box-shadow: rgba(0,0,0,0.557) 0px 24px 50px -30px;}
+html[data-theme="dark"] #reunion .rf-l{color: color-mix(in srgb, var(--bk-char-a-soft) 25%, white);}
+html[data-theme="dark"] #reunion .rf-opt{color: color-mix(in srgb, var(--bk-brand-ink) 35%, white);}
+html[data-theme="dark"] #reunion .rf-chip{color: color-mix(in srgb, var(--bk-brand-ink) 30%, white); background: color-mix(in srgb, var(--bk-brand-ink) 50%, black); border: 1px solid rgba(255,255,255,0.12);}
+html[data-theme="dark"] #reunion .rf-e{color: color-mix(in srgb, var(--bk-bad) 50%, white);}
+html[data-theme="dark"] #reunion .rf-note{color: color-mix(in srgb, var(--bk-brand-ink) 35%, white);}
+html[data-theme="dark"] .ow-card{background: linear-gradient(165deg, color-mix(in srgb, var(--bk-brand-ink) 50%, black) 45%, color-mix(in srgb, var(--bk-char-b-strong) 45%, black));}
+html[data-theme="dark"] .ow-card.ow2c{background: linear-gradient(165deg, color-mix(in srgb, var(--bk-brand-ink) 50%, black) 45%, color-mix(in srgb, var(--bk-char-c-strong) 45%, black));}
+html[data-theme="dark"] .ow-ic{color: color-mix(in srgb, var(--bk-glint) 90%, white);}
+html[data-theme="dark"] .ow-ar{color: color-mix(in srgb, var(--bk-glint) 90%, white);}
+#root > section :has(> :is(h1, h2, h3)),#root > section :is(h1, h2, h3){min-width: 0px;}

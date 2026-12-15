@@ -1,0 +1,40 @@
+/* Rolling Towers swap layer, built from tokens/rolling-towers.json. Do not edit by hand. */
+:root {
+  --bk-font-head: "Work Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; /* approved 2026-11-29: identity/tokens.json font.family */
+  --bk-font-text: "Work Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; /* derived 2026-12-14, proposed: Brand has one family: craft doc 01 says use it for both roles, contrast by weight (800 titles, 400 body) */
+  --bk-font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace; /* derived 2026-12-14, proposed: Brand has no mono face: system monospace only */
+  --bk-font-quote: "Work Sans", -apple-system, sans-serif; /* derived 2026-12-14, proposed: Brand has no handwritten face. Open question for Jose; Work Sans until one is chosen */
+  --bk-primary: #4E7A3A; /* approved 2026-11-29: Deep moss, identity light accent. 5.04:1 on white, 4.51:1 on cream */
+  --bk-primary-light: #588A42; /* derived 2026-12-14, proposed: Deep moss, lightness 35 to 40% */
+  --bk-primary-deep: #3E612E; /* derived 2026-12-14, proposed: Deep moss, lightness 35 to 28% */
+  --bk-brand-ink: #3B2A1E; /* approved 2026-11-29: Walnut, identity light neutral. 13.67:1 on white. Slightly darker than the craft ceiling (#2B3245); brand wins on color */
+  --bk-glint: #93C46E; /* approved 2026-11-29: Moss, identity dark accent */
+  --bk-gleam-highlight: #F0F7ED; /* derived 2026-12-14, proposed: Moss hue at 95% lightness */
+  --bk-accent: #367D65; /* derived 2026-12-14, proposed: Brand has no second hue: moss turned toward teal (hue 160), 4.91:1 on white */
+  --bk-accent-deep: #2E6B57; /* derived 2026-12-14, proposed: Accent at 30% lightness, 6.26:1 on white */
+  --bk-accent-bright: #6EC4A7; /* derived 2026-12-14, proposed: Accent lifted for dark surfaces */
+  --bk-accent-2: #9B6B3B; /* derived 2026-12-14, proposed: Warm ochre from the walnut hue, used rarely */
+  --bk-ink-deepest: #16130F; /* approved 2026-11-29: Soil, identity dark background */
+  --bk-dark: #16130F; /* approved 2026-11-29: Soil, identity dark background */
+  --bk-chalk: #F7F2E8; /* approved 2026-11-29: Cream paper, identity light background */
+  --bk-paper: #FBF8F7; /* derived 2026-12-14, proposed: Walnut hue, lightness 97.5% */
+  --bk-soft: #F6F3F1; /* derived 2026-12-14, proposed: Walnut hue, lightness 95.5% */
+  --bk-line: #ECE7E4; /* derived 2026-12-14, proposed: Walnut hue, lightness 91% */
+  --bk-line-strong: #DCD5D0; /* derived 2026-12-14, proposed: Walnut hue, lightness 84% */
+  --bk-ink-body: #574B42; /* derived 2026-12-14, proposed: Walnut hue, lightness 30%, 8.43:1 on white */
+  --bk-ink-muted: #8E837B; /* derived 2026-12-14, proposed: Walnut hue, lightness 52%, 18 px and larger only */
+  --bk-ink-muted-strong: #766960; /* derived 2026-12-14, proposed: Walnut hue, lightness 42%, 5.30:1 on white */
+  --bk-ink-chart: #4C443E; /* derived 2026-12-14, proposed: Walnut hue, lightness 27% */
+  --bk-warn: #B07A10; /* package default, proposed: craft swap layer */
+  --bk-bad: #B83A50; /* package default, proposed: craft swap layer */
+  --bk-char-brand-soft: #93C46E; /* approved 2026-11-29: Moss: the brand itself on dark surfaces */
+  --bk-char-a-strong: #665C99; /* derived 2026-12-14, proposed: Client brands we serve (violet) */
+  --bk-char-a-soft: #A297D8; /* derived 2026-12-14, proposed: Client brands, dark surfaces */
+  --bk-char-b-strong: #3E8C74; /* package default, proposed: Partners (logistics, agencies) */
+  --bk-char-b-soft: #92D3BE; /* package default, proposed: Partners, dark surfaces */
+  --bk-char-c-strong: #3A7F99; /* package default, proposed: Marketplaces (Amazon) */
+  --bk-char-c-soft: #8AC2D8; /* package default, proposed: Marketplaces, dark surfaces */
+  --bk-char-sub-4-strong: #9A814F; /* package default, proposed: craft swap layer */
+  --bk-measure-reach-strong: #3D86C2; /* package default, proposed: craft swap layer */
+  --bk-measure-value-strong: #2B7F6E; /* package default, proposed: craft swap layer */
+}

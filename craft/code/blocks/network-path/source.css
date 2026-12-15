@@ -1,0 +1,51 @@
+/* Source CSS for this block, original class names. Colors come from tokens unless noted. */
+.x-diag{padding:var(--bk-space-md)}
+.x-diag svg{width:100%;height:auto;display:block}
+.x-diag svg text{font-family:var(--bk-font-text);fill:var(--bk-text-body)}
+.x-diag svg .h{font-family:var(--bk-font-head);font-weight:600;fill:var(--bk-text-title)}
+.x-legend{display:flex;flex-wrap:wrap;gap:8px}
+.x-legend button{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;border:1px solid var(--bk-border-line);background:var(--bk-surface-card);font:600 13px var(--bk-font-head);color:var(--bk-text-title);cursor:pointer;transition:border-color .3s,box-shadow .3s}
+.x-legend button i,.x-dcard b i{width:22px;height:4px;border-radius:2px;display:inline-block}
+.x-diag{padding:var(--bk-space-md);margin-top:var(--bk-space-md)}
+.x-diag svg{width:100%;height:auto;display:block}
+.x-zone{fill:var(--bk-surface-soft);stroke:var(--bk-border-line)}
+.x-zone--op{fill:color-mix(in srgb,var(--bk-char-c-strong) 6%,var(--bk-surface-card));stroke:color-mix(in srgb,var(--bk-char-c-strong) 40%,transparent)}
+.x-zl{font:600 14px var(--bk-font-head);fill:var(--bk-text-title)}
+.x-n rect{fill:var(--bk-surface-card);stroke:var(--bk-border-strong);transition:stroke .3s,opacity .3s,filter .3s}
+.x-n--lane rect{stroke-dasharray:5 4;stroke:var(--bk-char-brand-strong)}
+.x-n--op rect{fill:var(--bk-surface-soft);stroke:transparent}
+.x-n use{color:var(--bk-char-brand-strong)}
+.x-n[data-n="subs"] use,.x-n[data-n="core"] use{color:var(--bk-char-c-strong)}
+.x-n[data-n="net"] use,.x-n[data-n="fw"] use{color:var(--bk-text-muted-small)}
+.x-n{cursor:pointer;transition:opacity .35s;outline:none}
+.x-t{font:600 14px var(--bk-font-head);fill:var(--bk-text-title)}
+.x-s{font:400 12px var(--bk-font-text);fill:var(--bk-text-muted-small)}
+.x-base path{fill:none;stroke:var(--bk-text-title);stroke-width:2}
+.x-p path{fill:none;stroke-width:3;transition:opacity .35s,stroke-width .35s}
+.x-p1 path{stroke:var(--bk-char-brand-strong)}
+.x-p2 path{stroke:var(--bk-text-muted)}
+.x-p3 path{stroke:var(--bk-char-c-strong);stroke-dasharray:9 5;animation:xDash 1.4s linear infinite}
+.m1{fill:var(--bk-char-brand-strong)}
+.m2{fill:var(--bk-text-muted)}
+.m3{fill:var(--bk-char-c-strong)}
+.x-badge{cursor:pointer}
+.x-badge circle{stroke:var(--bk-surface-card);stroke-width:2}
+.x-badge[data-p="1"] circle{fill:var(--bk-char-brand-strong)}
+.x-badge[data-p="2"] circle{fill:var(--bk-text-muted)}
+.x-badge[data-p="3"] circle{fill:var(--bk-char-c-strong)}
+.x-badge text{font:700 13px var(--bk-font-head);fill:var(--bk-white)}
+.x-hl .x-n:not(.is-on){opacity:.28}
+.x-hl .x-p,.x-hl .x-badge{opacity:.18;transition:opacity .35s}
+.x-on1 .x-p1,.x-on1 .x-badge[data-p="1"],.x-on2 .x-p2,.x-on2 .x-badge[data-p="2"],.x-on3 .x-p3,.x-on3 .x-badge[data-p="3"]{opacity:1}
+.x-on1 .x-p1 path,.x-on2 .x-p2 path,.x-on3 .x-p3 path{stroke-width:4.5}
+.x-hl .x-n.is-on rect{filter:drop-shadow(0 6px 14px color-mix(in srgb,var(--bk-primary) 22%,transparent))}
+.x-dcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--bk-space-md);margin-top:var(--bk-space-md)}
+.x-dcard{padding:var(--bk-space-md);border-radius:var(--bk-radius-md);border:1px solid var(--bk-border-line);background:var(--bk-surface-card);display:grid;gap:6px;cursor:pointer;transition:opacity .35s,border-color .35s,transform .35s var(--bk-motion-ease-spring),box-shadow .35s;outline:none}
+.x-dcard b{display:flex;align-items:center;gap:8px;font:700 15px var(--bk-font-head);color:var(--bk-text-title)}
+.x-dcard span{font-size:14px;color:var(--bk-text-body)}
+.x-hl .x-dcard{opacity:.4}
+.x-on1 .x-dcard[data-p="1"],.x-on2 .x-dcard[data-p="2"],.x-on3 .x-dcard[data-p="3"]{opacity:1;transform:translateY(-3px);box-shadow:var(--bk-shadow-lift);border-color:color-mix(in srgb,var(--bk-primary) 30%,transparent)}
+.x-on1 .x-legend button[data-p="1"],.x-on2 .x-legend button[data-p="2"],.x-on3 .x-legend button[data-p="3"]{border-color:color-mix(in srgb,var(--bk-primary) 45%,transparent);box-shadow:var(--bk-shadow-soft)}
+@media (max-width:960px){.x-horizon,.x-dcards{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.x-ring,.x-p3 path{animation:none}}
+@keyframes xDash{to{stroke-dashoffset:-28}}

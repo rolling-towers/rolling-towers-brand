@@ -1,0 +1,6 @@
+/* Rise: content blurs and lifts into place when it enters the viewport. js/brand.js adds .bk-anim to the root and .is-in to each element.
+   Without JavaScript, or under reduced motion, or in the Data register, everything is simply visible. */
+.bk-rise { transition: transform var(--bk-motion-duration-enter) var(--bk-motion-ease-out), opacity var(--bk-motion-duration-enter), filter var(--bk-motion-duration-enter); transition-delay: var(--bk-rise-delay, 0ms); }
+.bk-anim .bk-rise:not(.is-in) { transform: translateY(var(--bk-motion-rise-distance)); opacity: 0; filter: blur(var(--bk-motion-rise-blur)); }
+.bk-anim [data-bk-register="data"] .bk-rise:not(.is-in), .bk-anim[data-bk-register="data"] .bk-rise:not(.is-in) { transform: none; opacity: 1; filter: none; }
+@media (prefers-reduced-motion: reduce) { .bk-anim .bk-rise:not(.is-in) { transform: none; opacity: 1; filter: none; } }

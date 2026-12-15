@@ -1,0 +1,23 @@
+<!-- Login gate template (from the the case story case story, 2026-12-02).
+     Replace {{SLUG}} with the brief slug, {{HASHES}} with comma separated SHA-256 hashes of "slug:password"
+     (password in lowercase), and {{ASSETS}} with the folder that holds the two logo files (absolute path on the briefs site).
+     Needs css/components/gate.css and js/gate.js (both in the dist bundles). Put this right after <body class="bk">. -->
+<div class="bk-gate" data-bk-gate="{{SLUG}}" data-bk-gate-hashes="{{HASHES}}" role="dialog" aria-modal="true" aria-labelledby="lfGateTitle">
+  <div class="bk-gate-amb" aria-hidden="true"><i></i><i></i><i></i></div>
+  <main class="bk-gate-col">
+    <h1 id="lfGateTitle">Velit esse cillum fugiat</h1>
+    <form class="bk-gate-form" autocomplete="off" novalidate>
+      <div class="bk-gate-field">
+        <input id="lfPw" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Sunt culpa" aria-describedby="lfGateMsg">
+        <div class="bk-gate-view" aria-hidden="true"><span class="bk-gate-ph">Nulla</span><div class="bk-gate-track"><span class="bk-gate-caret"></span></div></div>
+        <button type="button" class="bk-gate-eyebtn" aria-pressed="false" aria-label="Qui officia"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M4 4l16 16"/></svg></button>
+        <button type="submit" class="bk-gate-go" aria-label="Deserunt mollit anim"><svg class="ar" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg><svg class="sp" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9"/></svg><svg class="ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+      </div>
+      <p class="bk-gate-msg" id="lfGateMsg" role="status" aria-live="polite"></p>
+    </form>
+  </main>
+  <p class="bk-gate-priv">Pariatur excepteur sint occaecat cupidatat <a href="#" target="_blank" rel="noopener">Non proident</a>.</p>
+  <img class="bk-gate-logo bk-logo-l" src="assets/placeholder.jpg" alt="Id est"><img class="bk-gate-logo bk-logo-d" src="assets/placeholder.jpg" alt="Laborum lorem">
+</div>
+<div class="bk-mount" id="lfMount"></div>
+<script id="bk-content" type="text/plain">{{BASE64_BODY}}</script>

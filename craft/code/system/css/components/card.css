@@ -1,0 +1,16 @@
+/* Cards: plain surface, hairline, soft shadow. Never an accent bar or a colored edge. */
+.bk-card {
+  background: var(--bk-surface-card); border: 1px solid var(--bk-border-line); border-radius: var(--bk-radius-md);
+  box-shadow: var(--bk-shadow-soft); padding: var(--bk-space-lg);
+  display: grid; gap: var(--bk-space-xs); align-content: start;
+  transition: transform var(--bk-motion-duration-base), box-shadow var(--bk-motion-duration-base), border-color var(--bk-motion-duration-base);
+}
+.bk-card--hover:hover { transform: translateY(calc(-1 * var(--bk-motion-hover-lift))); box-shadow: var(--bk-shadow-lift); border-color: var(--bk-border-strong); }
+.bk-card--lg { border-radius: var(--bk-radius-lg); padding: var(--bk-space-xl); }
+/* White to tint card: carries a character or measure color quietly. Set --bk-card-tint on the card. */
+.bk-card--tint { background: linear-gradient(165deg, var(--bk-surface-card) 45%, var(--bk-card-tint, var(--bk-tint-primary))); }
+.bk-card-title { font-family: var(--bk-font-head); font-weight: var(--bk-font-weight-bold); font-size: var(--bk-font-size-h3); color: var(--bk-text-title); line-height: var(--bk-font-leading-h3); }
+.bk-card-body { font-size: var(--bk-font-size-small); }
+/* Icon tile: clean line icon in its character color on the character tint. No glow. */
+.bk-icon-tile { width: 44px; height: 44px; border-radius: var(--bk-radius-md); display: grid; place-items: center; background: var(--bk-icon-tint, var(--bk-tint-primary)); color: var(--bk-icon-color, var(--bk-primary)); }
+.bk-icon-tile svg { width: 22px; height: 22px; stroke-width: 1.6; }

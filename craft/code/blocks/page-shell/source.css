@@ -1,0 +1,38 @@
+
+/* Page color chalk (var(--bk-chalk)) and ambient layout. Pending approval as brand tokens. */
+html[data-bg="chalk"]{--x-page:var(--bk-surface-chalk)}
+html[data-bg] body,html[data-bg] body.bk{--bk-surface-page:var(--x-page);background:var(--x-page)}
+html[data-bg] .g{background:var(--x-page)}
+/* Layout explorations (preview only). Tokens only. */
+html[data-layout=open] .bk-card,html[data-layout=ambient] .bk-card{background:none;border:0;border-radius:0;box-shadow:none;padding:var(--bk-space-lg) 0 0;border-top:1px solid var(--bk-border-line)}
+html[data-layout=open] .bk-card--hover:hover,html[data-layout=ambient] .bk-card--hover:hover{transform:none;box-shadow:none;border-color:var(--bk-border-strong)}
+html[data-layout=open] .b-moment,html[data-layout=ambient] .b-moment{border-top:0;padding:0}
+html[data-layout=open] .b-moment img,html[data-layout=ambient] .b-moment img,html[data-layout=frosted] .b-moment img{border-radius:var(--bk-radius-lg)}
+html[data-layout=open] .b-moment .b-txt,html[data-layout=ambient] .b-moment .b-txt{padding:var(--bk-space-md) 0 0}
+html[data-layout=open] .bk-icon-tile,html[data-layout=ambient] .bk-icon-tile{background:none;width:auto;height:auto;place-items:start;justify-content:start}
+html[data-layout=open] .bk-icon-tile svg,html[data-layout=ambient] .bk-icon-tile svg{width:30px;height:30px;stroke-width:1.3}
+html[data-layout=open] .bk-faq,html[data-layout=ambient] .bk-faq{background:none;border:0;border-bottom:1px solid var(--bk-border-line);border-radius:0}
+html[data-layout=open] .bk-faq:first-of-type,html[data-layout=ambient] .bk-faq:first-of-type{border-top:1px solid var(--bk-border-line)}
+html[data-layout=open] .bk-faq+.bk-faq,html[data-layout=ambient] .bk-faq+.bk-faq{margin-top:0}
+html[data-layout=open] .bk-faq>summary,html[data-layout=ambient] .bk-faq>summary{padding:18px 0;font-size:var(--bk-font-size-body,16px)}
+html[data-layout=open] .bk-faq>div,html[data-layout=ambient] .bk-faq>div{padding:0 0 18px}
+html[data-layout=open] .bk-kpi,html[data-layout=ambient] .bk-kpi{background:none;border:0;border-top:1px solid var(--bk-border-line);border-radius:0;padding:var(--bk-space-md) 0 0}
+html[data-layout=open] .b-oem,html[data-layout=ambient] .b-oem{background:none;border:0;border-block:1px solid var(--bk-border-line);border-radius:0}
+html[data-layout=open] .bk-grid--3,html[data-layout=ambient] .bk-grid--3,html[data-layout=open] .b-steps,html[data-layout=ambient] .b-steps,html[data-layout=open] .b-time,html[data-layout=ambient] .b-time,html[data-layout=open] .b-proof,html[data-layout=ambient] .b-proof{column-gap:var(--bk-space-2xl)}
+/* Ambient and Frosted: tint panels lose their edges and become soft light fields */
+html[data-layout=ambient] .bk-tint,html[data-layout=frosted] .bk-tint{background:none!important;position:relative;isolation:isolate}
+html[data-layout=ambient] .bk-tint::before,html[data-layout=frosted] .bk-tint::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 22%,#000 78%,transparent),linear-gradient(to right,transparent,#000 14%,#000 86%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,transparent,#000 22%,#000 78%,transparent),linear-gradient(to right,transparent,#000 14%,#000 86%,transparent);mask-composite:intersect;background:
+  radial-gradient(55% 75% at 10% 8%,color-mix(in srgb,var(--bk-glint) 15%,transparent),transparent 72%),
+  radial-gradient(50% 70% at 94% 92%,var(--x-pglow),transparent 72%),
+  radial-gradient(40% 50% at 72% 12%,color-mix(in srgb,var(--bk-accent-bright) 6%,transparent),transparent 72%)}
+html[data-layout=ambient] .bk-tint--blue::before,html[data-layout=frosted] .bk-tint--blue::before{background:
+  radial-gradient(60% 80% at 14% 18%,color-mix(in srgb,var(--bk-glint) 24%,transparent),transparent 72%),
+  radial-gradient(50% 70% at 88% 85%,color-mix(in srgb,var(--bk-glint) 14%,transparent),transparent 72%),
+  radial-gradient(40% 50% at 55% 100%,var(--x-pglow),transparent 72%)}
+html[data-layout=ambient] .b-hero .bk-split-media,html[data-layout=frosted] .b-hero .bk-split-media{box-shadow:0 30px 80px color-mix(in srgb,var(--bk-primary) 14%,transparent)}
+/* Frosted: containers stay, but as barely there glass over the light fields */
+html[data-layout=frosted] .bk-card,html[data-layout=frosted] .bk-kpi,html[data-layout=frosted] .bk-faq,html[data-layout=frosted] .b-oem{background:color-mix(in srgb,var(--bk-white) 55%,transparent);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);border:1px solid color-mix(in srgb,var(--bk-white) 80%,transparent);box-shadow:0 1px 0 color-mix(in srgb,var(--bk-white) 90%,transparent) inset,0 8px 30px color-mix(in srgb,var(--bk-primary) 5%,transparent)}
+html[data-layout=frosted] .bk-card--tint{background:color-mix(in srgb,var(--bk-white) 55%,transparent)}
+html[data-layout=frosted] .bk-icon-tile{background:color-mix(in srgb,var(--bk-icon-tint,var(--bk-tint-primary)) 70%,transparent)}
+html[data-layout=frosted] .bk-card--hover:hover{box-shadow:0 1px 0 color-mix(in srgb,var(--bk-white) 90%,transparent) inset,0 16px 40px color-mix(in srgb,var(--bk-primary) 10%,transparent)}
+

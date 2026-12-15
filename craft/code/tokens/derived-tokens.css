@@ -1,0 +1,327 @@
+/* {{BRAND}} tokens: CSS custom properties (hex).
+ * Derived from the swap layer. Edit the swap layer, not this file, unless a derived value needs a manual override.
+ * Rebuild: npm run build
+ */
+
+:root {
+  /* breakpoint */
+  --bk-breakpoint-sm: 560px;
+  --bk-breakpoint-md: 760px;
+  --bk-breakpoint-lg: 1000px;
+  --bk-breakpoint-xl: 1320px;
+  /* color */
+  --bk-white: #fff;
+  --bk-tint-primary: var(--bk-soft);
+  --bk-tint-accent: color-mix(in srgb, var(--bk-accent-deep) 5%, white);
+  --bk-tint-accent-2: color-mix(in srgb, var(--bk-accent-2) 5%, white);
+  --bk-warn-deep: color-mix(in srgb, var(--bk-warn) 75%, black);
+  /* motion */
+  --bk-motion-duration-fast: 200ms;
+  --bk-motion-duration-base: 250ms;
+  --bk-motion-duration-slow: 350ms;
+  --bk-motion-duration-words: 900ms;
+  --bk-motion-duration-enter: 1000ms;
+  --bk-motion-duration-gleam: 7000ms;
+  --bk-motion-duration-marquee: 34s;
+  --bk-motion-ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --bk-motion-ease-glide: cubic-bezier(0.3, 0.7, 0.2, 1);
+  --bk-motion-ease-spring: cubic-bezier(0.3, 1.5, 0.5, 1);
+  --bk-motion-rise-distance: 34px;
+  --bk-motion-rise-blur: 6px;
+  --bk-motion-words-distance: 0.55em;
+  --bk-motion-words-blur: 4px;
+  --bk-motion-hover-lift: 2px;
+  --bk-motion-entrance: 1;
+  --bk-motion-loop: running;
+  /* radius */
+  --bk-radius-xs: 4px;
+  --bk-radius-sm: 8px;
+  --bk-radius-button: 10px;
+  --bk-radius-md: 12px;
+  --bk-radius-lg: 16px;
+  --bk-radius-xl: 22px;
+  --bk-radius-panel: 28px;
+  --bk-radius-pill: 999px;
+  /* shadow */
+  --bk-shadow-lift: 0 14px 46px color-mix(in srgb, var(--bk-primary) 12%, transparent);
+  --bk-shadow-soft: 0 4px 16px color-mix(in srgb, var(--bk-primary) 7%, transparent);
+  --bk-shadow-button: 0 8px 22px color-mix(in srgb, var(--bk-primary) 25%, transparent);
+  --bk-shadow-glass: 0 24px 60px color-mix(in srgb, var(--bk-primary) 14%, transparent), inset 0 1px 0 rgba(255,255,255,.9);
+  /* space */
+  --bk-space-2xs: 4px;
+  --bk-space-xs: 8px;
+  --bk-space-sm: 12px;
+  --bk-space-md: 16px;
+  --bk-space-lg: 22px;
+  --bk-space-xl: 28px;
+  --bk-space-2xl: 40px;
+  --bk-space-3xl: 56px;
+  --bk-space-4xl: 64px;
+  --bk-space-section: 72px;
+  --bk-space-gutter: 20px;
+  --bk-space-inset: clamp(10px,1.6vw,22px);
+  /* size */
+  --bk-size-container: 1320px;
+  --bk-size-prose: 62ch;
+  --bk-size-nav: 68px;
+  /* font */
+  --bk-font-weight-medium: 500;
+  --bk-font-weight-semibold: 600;
+  --bk-font-weight-bold: 700;
+  --bk-font-weight-extrabold: 800;
+  --bk-font-size-display: clamp(46px,6vw,72px);
+  --bk-font-size-h1: clamp(32px,4.65vw,54px);
+  --bk-font-size-h2: clamp(25px,3.07vw,37px);
+  --bk-font-size-h3: 18px;
+  --bk-font-size-stat: 46px;
+  --bk-font-size-lead: 18px;
+  --bk-font-size-body: 17px;
+  --bk-font-size-small: 15px;
+  --bk-font-size-caption: 13px;
+  --bk-font-size-micro: 11px;
+  --bk-font-leading-display: 1;
+  --bk-font-leading-h1: 1.08;
+  --bk-font-leading-h2: 1.15;
+  --bk-font-leading-h3: 1.3;
+  --bk-font-leading-body: 1.6;
+  --bk-font-leading-tight: 1.2;
+  --bk-font-tracking-heading: -0.015em;
+  --bk-font-tracking-eyebrow: 0.16em;
+  --bk-font-tracking-label: 0.1em;
+  --bk-font-tracking-mono: 0.06em;
+  /* surface */
+  --bk-surface-page: #fff;
+  --bk-surface-paper: var(--bk-paper);
+  --bk-surface-soft: var(--bk-soft);
+  --bk-surface-card: #fff;
+  --bk-surface-glass: rgba(255,255,255,.58);
+  --bk-surface-nav: rgba(255,255,255,.92);
+  /* text */
+  --bk-text-title: var(--bk-brand-ink);
+  --bk-text-body: var(--bk-ink-body);
+  --bk-text-muted: var(--bk-ink-muted);
+  --bk-text-muted-small: var(--bk-ink-muted-strong);
+  --bk-text-link: var(--bk-primary);
+  --bk-text-accent: var(--bk-accent-deep);
+  --bk-text-on-dark: #fff;
+  /* border */
+  --bk-border-line: var(--bk-line);
+  --bk-border-strong: var(--bk-line-strong);
+  /* state */
+  --bk-state-ok: var(--bk-accent);
+  --bk-state-ok-text: var(--bk-accent-deep);
+  --bk-state-warn: var(--bk-warn);
+  --bk-state-warn-text: color-mix(in srgb, var(--bk-warn) 75%, black);
+  --bk-state-bad: var(--bk-bad);
+  /* focus */
+  --bk-focus-ring: var(--bk-accent);
+  --bk-focus-ring-dark: var(--bk-accent-bright);
+  --bk-focus-width: 3px;
+  --bk-focus-offset: 3px;
+  /* marker */
+  --bk-marker-time: var(--bk-ink-deepest);
+  /* button */
+  --bk-button-bg: var(--bk-primary);
+  --bk-button-bg-hover: var(--bk-brand-ink);
+  --bk-button-text: #fff;
+  --bk-button-ghost-text: var(--bk-primary);
+  --bk-button-padding: 13px 22px;
+  /* nav */
+  --bk-nav-glass-fill: rgba(255,255,255,.2);
+  --bk-nav-glass-fill-scrolled: rgba(255,255,255,.36);
+  --bk-nav-glass-blur: 12px;
+  --bk-nav-glass-radius: 20px;
+  --bk-nav-glass-top: 12px;
+  /* character */
+  --bk-char-brand-strong: var(--bk-primary);
+  --bk-char-brand-tint: var(--bk-soft);
+  --bk-char-a-tint: color-mix(in srgb, var(--bk-char-a-strong) 10%, white);
+  --bk-char-a-tone: color-mix(in srgb, var(--bk-char-a-soft) 75%, black);
+  --bk-char-b-tint: color-mix(in srgb, var(--bk-accent) 10%, white);
+  --bk-char-b-tone: color-mix(in srgb, var(--bk-char-b-soft) 65%, black);
+  --bk-char-c-tint: color-mix(in srgb, var(--bk-measure-reach-strong) 10%, white);
+  --bk-char-c-tone: color-mix(in srgb, var(--bk-char-c-strong) 90%, white);
+  --bk-char-sub-1-strong: color-mix(in srgb, var(--bk-char-c-strong) 90%, white);
+  --bk-char-sub-1-tint: color-mix(in srgb, var(--bk-char-c-strong) 10%, white);
+  --bk-char-sub-1-line: color-mix(in srgb, var(--bk-char-c-strong) 20%, white);
+  --bk-char-sub-2-strong: color-mix(in srgb, var(--bk-primary-deep) 70%, white);
+  --bk-char-sub-2-tint: color-mix(in srgb, var(--bk-char-a-strong) 10%, white);
+  --bk-char-sub-2-line: color-mix(in srgb, var(--bk-primary-deep) 15%, white);
+  --bk-char-sub-3-strong: color-mix(in srgb, var(--bk-char-b-soft) 65%, black);
+  --bk-char-sub-3-tint: color-mix(in srgb, var(--bk-char-b-strong) 10%, white);
+  --bk-char-sub-3-line: color-mix(in srgb, var(--bk-accent-deep) 20%, white);
+  --bk-char-sub-4-tint: color-mix(in srgb, var(--bk-char-sub-4-strong) 10%, white);
+  --bk-char-sub-4-line: color-mix(in srgb, var(--bk-char-sub-4-strong) 25%, white);
+  /* data */
+  --bk-measure-volume-strong: var(--bk-primary);
+  --bk-measure-volume-text: var(--bk-primary);
+  --bk-measure-volume-soft: color-mix(in srgb, var(--bk-primary) 50%, white);
+  --bk-measure-volume-tint: var(--bk-soft);
+  --bk-measure-activity-strong: var(--bk-accent-2);
+  --bk-measure-activity-text: var(--bk-accent-2);
+  --bk-measure-activity-soft: color-mix(in srgb, var(--bk-accent-2) 50%, white);
+  --bk-measure-activity-tint: color-mix(in srgb, var(--bk-accent-2) 5%, white);
+  --bk-measure-reach-text: color-mix(in srgb, var(--bk-measure-reach-strong) 80%, black);
+  --bk-measure-reach-soft: color-mix(in srgb, var(--bk-measure-reach-strong) 50%, white);
+  --bk-measure-reach-tint: var(--bk-soft);
+  --bk-measure-value-text: color-mix(in srgb, var(--bk-measure-value-strong) 90%, black);
+  --bk-measure-value-soft: color-mix(in srgb, var(--bk-measure-value-strong) 50%, white);
+  --bk-measure-value-tint: color-mix(in srgb, var(--bk-accent-deep) 5%, white);
+  --bk-measure-places-strong: var(--bk-ink-chart);
+  --bk-measure-places-text: var(--bk-ink-chart);
+  --bk-measure-places-soft: color-mix(in srgb, var(--bk-ink-chart) 50%, white);
+  --bk-measure-places-tint: color-mix(in srgb, var(--bk-ink-muted-strong) 10%, white);
+  --bk-series-1: var(--bk-measure-reach-strong);
+  --bk-series-2: var(--bk-bad);
+  --bk-series-3: color-mix(in srgb, var(--bk-bad) 90%, black);
+  --bk-series-other: color-mix(in srgb, var(--bk-ink-muted) 85%, white);
+  --bk-data-comparison: color-mix(in srgb, var(--bk-brand-ink) 40%, white);
+  --bk-data-average: color-mix(in srgb, var(--bk-ink-muted) 85%, white);
+  --bk-data-event: color-mix(in srgb, var(--bk-ink-body) 90%, white);
+  --bk-data-role-brand: var(--bk-primary);
+  --bk-data-role-brand-alt: color-mix(in srgb, var(--bk-primary-light) 85%, white);
+  --bk-data-role-partner: color-mix(in srgb, var(--bk-accent) 85%, black);
+  --bk-data-role-published: var(--bk-char-sub-4-strong);
+  --bk-data-role-third-party: color-mix(in srgb, var(--bk-char-sub-4-strong) 95%, black);
+  --bk-scale-volume-1: color-mix(in srgb, var(--bk-primary) 10%, white);
+  --bk-scale-volume-2: color-mix(in srgb, var(--bk-primary-deep) 25%, white);
+  --bk-scale-volume-3: color-mix(in srgb, var(--bk-primary) 50%, white);
+  --bk-scale-volume-4: color-mix(in srgb, var(--bk-primary) 75%, white);
+  --bk-scale-volume-5: var(--bk-primary);
+  --bk-scale-activity-1: color-mix(in srgb, var(--bk-accent-2) 10%, white);
+  --bk-scale-activity-2: color-mix(in srgb, var(--bk-accent-2) 30%, white);
+  --bk-scale-activity-3: color-mix(in srgb, var(--bk-accent-2) 50%, white);
+  --bk-scale-activity-4: color-mix(in srgb, var(--bk-accent-2) 75%, white);
+  --bk-scale-activity-5: var(--bk-accent-2);
+  --bk-scale-reach-1: color-mix(in srgb, var(--bk-measure-reach-strong) 10%, white);
+  --bk-scale-reach-2: color-mix(in srgb, var(--bk-measure-reach-strong) 30%, white);
+  --bk-scale-reach-3: color-mix(in srgb, var(--bk-measure-reach-strong) 50%, white);
+  --bk-scale-reach-4: color-mix(in srgb, var(--bk-measure-reach-strong) 75%, white);
+  --bk-scale-reach-5: var(--bk-measure-reach-strong);
+  --bk-scale-value-1: color-mix(in srgb, var(--bk-measure-value-strong) 10%, white);
+  --bk-scale-value-2: color-mix(in srgb, var(--bk-measure-value-strong) 30%, white);
+  --bk-scale-value-3: color-mix(in srgb, var(--bk-measure-value-strong) 50%, white);
+  --bk-scale-value-4: color-mix(in srgb, var(--bk-measure-value-strong) 75%, white);
+  --bk-scale-value-5: var(--bk-measure-value-strong);
+  --bk-data-chart-grid: var(--bk-line);
+  --bk-data-chart-axis: var(--bk-ink-muted-strong);
+  --bk-data-chart-label: var(--bk-ink-chart);
+  --bk-data-chart-crosshair-opacity: 0.55;
+  --bk-data-chart-stroke: 2px;
+  --bk-data-chart-stroke-compare: 1.5px;
+  --bk-data-chart-point: 3px;
+  --bk-data-chart-bar-radius: 4px;
+  --bk-data-chart-transition: 250ms;
+}
+
+[data-bk-register="brief"] {
+  --bk-space-section: 56px;
+  --bk-motion-entrance: 1;
+  --bk-motion-loop: running;
+  --bk-font-size-body: 16px;
+  --bk-size-container: 1140px;
+}
+
+[data-bk-register="data"] {
+  --bk-space-section: 32px;
+  --bk-motion-entrance: 0;
+  --bk-motion-loop: paused;
+  --bk-motion-duration-enter: 250ms;
+  --bk-font-size-body: 14px;
+  --bk-radius-panel: 16px;
+  --bk-font-size-h2: 22px;
+  --bk-font-size-h1: 28px;
+}
+
+[data-bk-register="story"] {
+  --bk-space-section: 72px;
+  --bk-motion-entrance: 1;
+  --bk-motion-loop: running;
+}
+
+[data-bk-theme="dark"], .dark {
+  --bk-surface-page: var(--bk-dark);
+  --bk-surface-paper: color-mix(in srgb, var(--bk-brand-ink) 60%, black);
+  --bk-surface-soft: color-mix(in srgb, var(--bk-brand-ink) 75%, black);
+  --bk-surface-card: color-mix(in srgb, var(--bk-brand-ink) 65%, black);
+  --bk-surface-glass: rgba(255,255,255,.06);
+  --bk-surface-nav: color-mix(in srgb, var(--bk-dark) 86%, transparent);
+  --bk-text-title: #fff;
+  --bk-text-body: var(--bk-line-strong);
+  --bk-text-muted: color-mix(in srgb, var(--bk-ink-body) 55%, white);
+  --bk-text-muted-small: color-mix(in srgb, var(--bk-primary-deep) 40%, white);
+  --bk-text-link: var(--bk-glint);
+  --bk-text-accent: var(--bk-accent-bright);
+  --bk-border-line: rgba(255,255,255,.12);
+  --bk-border-strong: rgba(255,255,255,.24);
+  --bk-state-ok: var(--bk-accent-bright);
+  --bk-state-ok-text: var(--bk-accent-bright);
+  --bk-state-warn: color-mix(in srgb, var(--bk-warn) 75%, white);
+  --bk-state-warn-text: color-mix(in srgb, var(--bk-warn) 75%, white);
+  --bk-state-bad: color-mix(in srgb, var(--bk-bad) 65%, white);
+  --bk-focus-ring: var(--bk-accent-bright);
+  --bk-marker-time: #fff;
+  --bk-button-bg: var(--bk-char-brand-soft);
+  --bk-button-bg-hover: var(--bk-primary);
+  --bk-button-ghost-text: #fff;
+  --bk-measure-volume-strong: color-mix(in srgb, var(--bk-primary) 50%, white);
+  --bk-measure-activity-strong: color-mix(in srgb, var(--bk-accent-2) 50%, white);
+  --bk-measure-places-strong: var(--bk-line-strong);
+  --bk-measure-volume-text: color-mix(in srgb, var(--bk-primary) 50%, white);
+  --bk-measure-activity-text: color-mix(in srgb, var(--bk-accent-2) 50%, white);
+  --bk-measure-reach-text: color-mix(in srgb, var(--bk-measure-reach-strong) 50%, white);
+  --bk-measure-value-text: color-mix(in srgb, var(--bk-measure-value-strong) 50%, white);
+  --bk-measure-places-text: var(--bk-line-strong);
+  --bk-measure-volume-tint: color-mix(in srgb, var(--bk-glint) 12%, transparent);
+  --bk-measure-activity-tint: color-mix(in srgb, color-mix(in srgb, var(--bk-accent-2) 50%, white) 14%, transparent);
+  --bk-measure-reach-tint: color-mix(in srgb, color-mix(in srgb, var(--bk-measure-reach-strong) 50%, white) 12%, transparent);
+  --bk-measure-value-tint: color-mix(in srgb, color-mix(in srgb, var(--bk-measure-value-strong) 50%, white) 12%, transparent);
+  --bk-measure-places-tint: rgba(255,255,255,.06);
+  --bk-data-comparison: color-mix(in srgb, var(--bk-ink-muted-strong) 90%, white);
+  --bk-data-chart-grid: rgba(255,255,255,.10);
+  --bk-data-chart-axis: color-mix(in srgb, var(--bk-primary-deep) 40%, white);
+  --bk-data-chart-label: color-mix(in srgb, var(--bk-char-a-strong) 15%, white);
+  --bk-shadow-soft: 0 4px 16px rgba(0,0,0,.28);
+  --bk-shadow-lift: 0 14px 46px rgba(0,0,0,.4);
+  --bk-scale-volume-1: color-mix(in srgb, var(--bk-char-a-strong) 50%, black);
+  --bk-scale-volume-2: color-mix(in srgb, var(--bk-char-a-strong) 65%, black);
+  --bk-scale-volume-3: color-mix(in srgb, var(--bk-brand-ink) 75%, white);
+  --bk-scale-volume-4: color-mix(in srgb, var(--bk-primary-deep) 60%, white);
+  --bk-scale-volume-5: color-mix(in srgb, var(--bk-primary) 50%, white);
+  --bk-scale-activity-1: color-mix(in srgb, var(--bk-char-a-strong) 50%, black);
+  --bk-scale-activity-2: color-mix(in srgb, var(--bk-brand-ink) 90%, white);
+  --bk-scale-activity-3: color-mix(in srgb, var(--bk-brand-ink) 75%, white);
+  --bk-scale-activity-4: color-mix(in srgb, var(--bk-accent-2) 65%, white);
+  --bk-scale-activity-5: color-mix(in srgb, var(--bk-accent-2) 50%, white);
+  --bk-scale-reach-1: color-mix(in srgb, var(--bk-char-a-strong) 50%, black);
+  --bk-scale-reach-2: color-mix(in srgb, var(--bk-glint) 50%, black);
+  --bk-scale-reach-3: color-mix(in srgb, var(--bk-glint) 65%, black);
+  --bk-scale-reach-4: color-mix(in srgb, var(--bk-char-c-soft) 85%, black);
+  --bk-scale-reach-5: color-mix(in srgb, var(--bk-measure-reach-strong) 50%, white);
+  --bk-scale-value-1: color-mix(in srgb, var(--bk-char-a-strong) 50%, black);
+  --bk-scale-value-2: var(--bk-ink-body);
+  --bk-scale-value-3: color-mix(in srgb, var(--bk-char-c-soft) 60%, black);
+  --bk-scale-value-4: color-mix(in srgb, var(--bk-accent-deep) 65%, white);
+  --bk-scale-value-5: color-mix(in srgb, var(--bk-measure-value-strong) 50%, white);
+  --bk-data-map-land: var(--bk-ink-deepest);
+  --bk-data-map-area: color-mix(in srgb, var(--bk-brand-ink) 50%, black);
+  --bk-data-map-park: color-mix(in srgb, var(--bk-dark) 95%, white);
+  --bk-data-map-water: color-mix(in srgb, var(--bk-primary) 35%, black);
+  --bk-data-map-water-line: color-mix(in srgb, var(--bk-primary) 50%, black);
+  --bk-data-map-building: color-mix(in srgb, var(--bk-brand-ink) 65%, black);
+  --bk-data-map-road: color-mix(in srgb, var(--bk-char-a-strong) 50%, black);
+  --bk-data-map-road-minor: color-mix(in srgb, var(--bk-char-a-strong) 45%, black);
+  --bk-data-map-casing: var(--bk-ink-deepest);
+  --bk-data-map-rail: color-mix(in srgb, var(--bk-char-a-strong) 45%, black);
+  --bk-data-map-boundary: color-mix(in srgb, var(--bk-char-a-strong) 60%, black);
+  --bk-data-map-label: color-mix(in srgb, var(--bk-primary-deep) 50%, white);
+  --bk-data-map-label-strong: color-mix(in srgb, var(--bk-char-a-strong) 35%, white);
+  --bk-data-map-label-water: color-mix(in srgb, var(--bk-primary) 75%, white);
+  --bk-data-map-halo: var(--bk-ink-deepest);
+}
+
+/* Additions used by the brief and website layers */
+:root {
+  --bk-surface-chalk: var(--bk-chalk);
+  --bk-font-body: var(--bk-font-text);
+}

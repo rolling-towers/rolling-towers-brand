@@ -1,0 +1,5 @@
+/* Delta chip: change against the comparison period. Red is for negative only, and it stays calm. */
+.bk-delta { display: inline-flex; align-items: center; gap: 3px; font-family: var(--bk-font-mono); font-weight: 600; font-size: 12px; line-height: 1; padding: 4px 7px; border-radius: var(--bk-radius-sm); font-variant-numeric: tabular-nums; white-space: nowrap; background: var(--bk-surface-soft); color: var(--bk-text-muted-small); }
+.bk-delta--up { color: var(--bk-state-ok-text); background: color-mix(in srgb, var(--bk-state-ok) 12%, var(--bk-surface-card)); }
+.bk-delta--down { color: var(--bk-state-bad); background: color-mix(in srgb, var(--bk-state-bad) 8%, var(--bk-surface-card)); }
+.bk-delta svg { width: 11px; height: 11px; stroke-width: 2.4; }

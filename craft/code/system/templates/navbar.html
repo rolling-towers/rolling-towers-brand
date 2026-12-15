@@ -1,0 +1,16 @@
+<!-- Glass navigation bar and arrow chip buttons (canon, Jose 2026-12-02, from the the reference brief brewery brief).
+     Needs css/components/navbar.css and js/navbar.js (both in the dist bundles) and an arrow symbol (#bk-arrow-right, below).
+     Links point to section ids. The small label after the logo is optional. Put the bar right after <body class="bk">. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="bk-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol></svg>
+<header class="bk-navbar">
+  <a class="bk-navbar-brand" href="#top" aria-label="Ex ea commodo"><img class="bk-logo-l" src="assets/placeholder.jpg" alt="Consequat duis"><img class="bk-logo-d" src="assets/placeholder.jpg" alt="Aute irure"><small>lorem</small></a>
+  <nav class="bk-navbar-links" aria-label="In"><span class="bk-navbar-glide"></span><a href="#how">Ipsum dolor sit</a><a href="#proof">Amet</a><a href="#security">Consectetur</a><a href="#faq">Adipiscing</a></nav>
+  <div class="bk-navbar-end"><a class="bk-cta bk-cta--primary" href="#contact"><span>Elit sed do</span><span class="bk-cta-go"><svg class="bk-cta-go-ic" aria-hidden="true"><use href="#bk-arrow-right"/></svg></span></a><button class="bk-navbar-menu" type="button" aria-label="Reprehenderit voluptate" aria-expanded="false"><span></span><span></span></button></div>
+  <span class="bk-navbar-prog" aria-hidden="true"></span>
+</header>
+<div class="bk-navbar-sheet"><a href="#how">Eiusmod tempor incididunt</a><a href="#proof">Ut</a><a href="#security">Labore</a><a href="#faq">Et</a><a href="#contact">Dolore magna aliqua</a></div>
+
+<!-- Buttons -->
+<a class="bk-cta bk-cta--primary" href="#contact"><span>Enim ad minim</span><span class="bk-cta-go"><svg class="bk-cta-go-ic" aria-hidden="true"><use href="#bk-arrow-right"/></svg></span></a>
+<a class="bk-cta bk-cta--ghost" href="#how"><span>Veniam quis nostrud exercitation</span><svg class="bk-cta-trail" aria-hidden="true"><use href="#bk-arrow-right"/></svg></a>
+<a class="bk-cta bk-cta--primary bk-cta--sm bk-cta--quiet" href="#story"><span>Ullamco laboris nisi aliquip</span><span class="bk-cta-go"><svg class="bk-cta-go-ic" aria-hidden="true"><use href="#bk-arrow-right"/></svg></span></a>

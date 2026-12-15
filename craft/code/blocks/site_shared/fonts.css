@@ -1,0 +1,4 @@
+/* Font variables the LATAM pages set on <html> (next/font class names). var(--bk-font-head) for titles, var(--bk-font-text) for text, var(--bk-font-mono) for labels. */
+.KlOPYG_variable{--f-display:var(--bk-font-head)}
+.L62KkG_variable{--f-body:var(--bk-font-text)}
+.JXgDqG_variable{--f-mono:var(--bk-font-mono)}

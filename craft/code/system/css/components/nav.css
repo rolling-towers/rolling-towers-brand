@@ -1,0 +1,20 @@
+/* Floating glass navigation (live on LATAM since 2026-11-26). Add class is-scrolled after the first scroll. */
+.bk-nav {
+  position: fixed; top: var(--bk-nav-glass-top); left: 50%; transform: translateX(-50%); z-index: 50;
+  width: min(1180px, calc(100% - 24px)); display: flex; align-items: center; gap: var(--bk-space-sm);
+  padding: 5px 5px 5px 14px; border-radius: var(--bk-nav-glass-radius);
+  background: var(--bk-nav-glass-fill); border: 1px solid color-mix(in srgb, var(--bk-white) 50%, transparent);
+  -webkit-backdrop-filter: blur(var(--bk-nav-glass-blur)) saturate(1.6); backdrop-filter: blur(var(--bk-nav-glass-blur)) saturate(1.6);
+  box-shadow: 0 8px 24px -18px color-mix(in srgb, var(--bk-ink-deepest) 30%, transparent), inset 0 1px 0 color-mix(in srgb, var(--bk-white) 60%, transparent);
+  font-family: var(--bk-font-head);
+  transition: width var(--bk-motion-duration-slow) var(--bk-motion-ease-out), background var(--bk-motion-duration-slow), top var(--bk-motion-duration-slow) var(--bk-motion-ease-out);
+}
+.bk-nav.is-scrolled { top: 8px; width: min(1080px, calc(100% - 24px)); background: var(--bk-nav-glass-fill-scrolled); }
+.bk-nav-brand { display: flex; align-items: center; flex: none; }
+.bk-nav-brand img { height: 22px; width: auto; }
+.bk-nav-links { display: none; margin-inline: auto; gap: 2px; }
+.bk-nav-link { border: 0; background: none; cursor: pointer; text-decoration: none; font-weight: var(--bk-font-weight-medium); font-size: 14px; color: var(--bk-text-body); padding: 7px 13px; border-radius: var(--bk-radius-button); min-height: 36px; display: inline-flex; align-items: center; white-space: nowrap; transition: color var(--bk-motion-duration-base); }
+.bk-nav-link:hover, .bk-nav-link[aria-current="page"] { color: var(--bk-text-title); }
+.bk-nav-end { margin-left: auto; display: flex; align-items: center; gap: var(--bk-space-xs); }
+.bk-nav-space { height: 76px; }
+@media (min-width: 1080px) { .bk-nav-links { display: flex; } }

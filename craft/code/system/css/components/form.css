@@ -1,0 +1,20 @@
+.bk-field { display: grid; gap: 6px; }
+.bk-label { font-family: var(--bk-font-head); font-weight: var(--bk-font-weight-semibold); font-size: var(--bk-font-size-caption); color: var(--bk-text-title); }
+.bk-input, .bk-textarea {
+  width: 100%; background: var(--bk-surface-card); color: var(--bk-text-body); border: 1px solid var(--bk-border-strong);
+  border-radius: var(--bk-radius-button); padding: 11px 13px; font-size: var(--bk-font-size-small);
+  transition: border-color var(--bk-motion-duration-fast), box-shadow var(--bk-motion-duration-fast);
+}
+.bk-input:focus, .bk-textarea:focus { outline: none; border-color: var(--bk-primary); box-shadow: 0 0 0 4px color-mix(in srgb, var(--bk-primary) 12%, transparent); }
+.bk-input::placeholder, .bk-textarea::placeholder { color: var(--bk-text-muted); }
+.bk-hint { font-size: var(--bk-font-size-caption); color: var(--bk-text-muted-small); }
+.bk-hint--bad { color: var(--bk-state-bad); }
+/* Custom dropdown shell (behavior in js). */
+.bk-dd { position: relative; display: inline-block; }
+.bk-dd-btn { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; background: var(--bk-surface-card); border: 1px solid var(--bk-border-strong); border-radius: var(--bk-radius-button); padding: 9px 12px; font-family: var(--bk-font-head); font-weight: var(--bk-font-weight-semibold); font-size: 14px; color: var(--bk-text-title); min-height: 40px; white-space: nowrap; }
+.bk-dd-btn svg { width: 16px; height: 16px; color: var(--bk-text-muted-small); }
+.bk-dd-list { position: absolute; z-index: 30; top: calc(100% + 6px); left: 0; min-width: 100%; background: var(--bk-surface-card); border: 1px solid var(--bk-border-line); border-radius: var(--bk-radius-md); box-shadow: var(--bk-shadow-lift); padding: 4px; display: none; }
+.bk-dd[data-open="true"] .bk-dd-list { display: grid; }
+.bk-dd-opt { border: 0; background: none; text-align: left; cursor: pointer; padding: 9px 11px; border-radius: var(--bk-radius-sm); font-size: 14px; color: var(--bk-text-body); white-space: nowrap; display: flex; justify-content: space-between; gap: var(--bk-space-md); }
+.bk-dd-opt:hover, .bk-dd-opt[aria-selected="true"] { background: var(--bk-surface-soft); color: var(--bk-text-title); }
+.bk-dd-opt[disabled] { opacity: .5; cursor: default; }

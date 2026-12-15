@@ -1,0 +1,13 @@
+/* Source CSS for this block, original class names. Colors come from tokens unless noted. */
+.b-moments{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--bk-space-lg)}
+.b-moment{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.b-moment img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;transition:transform var(--bk-motion-duration-slow) var(--bk-motion-ease-out)}
+.b-moment:hover img{transform:scale(1.03)}
+.b-moment .b-txt{padding:var(--bk-space-md) var(--bk-space-md) var(--bk-space-lg);display:grid;gap:6px}
+@media (max-width:1000px){.b-moments,.b-steps,.b-time{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.b-moments,.b-steps,.b-time{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.b-moment{flex-direction:row}}
+@media (max-width:560px){.b-moment img{width:38%;aspect-ratio:auto;height:auto;min-height:120px}}
+html[data-layout=open] .b-moment,html[data-layout=ambient] .b-moment{border-top:0;padding:0}
+html[data-layout=open] .b-moment img,html[data-layout=ambient] .b-moment img,html[data-layout=frosted] .b-moment img{border-radius:var(--bk-radius-lg)}
+html[data-layout=open] .b-moment .b-txt,html[data-layout=ambient] .b-moment .b-txt{padding:var(--bk-space-md) 0 0}

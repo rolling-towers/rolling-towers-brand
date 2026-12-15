@@ -1,0 +1,109 @@
+/* Login gate for password protected briefs (from the the case story case story, 2026-12-02).
+ * Markup: templates/login-gate.html. Script: js/gate.js. Colors come from tokens only.
+ * Behavior: larger logo, a privacy line, quiet typing, and on a wrong password only the dots nudge. */
+body.bk-locked .bk-mount{display:none}
+.bk-mount{animation:lfGateIn .9s var(--bk-motion-ease-glide) backwards}
+@keyframes lfGateIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.bk-gate{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:24px 16px;background:var(--bk-surface-page);overflow:hidden;transition:opacity .7s var(--bk-motion-ease-out),filter .7s var(--bk-motion-ease-out),transform .7s var(--bk-motion-ease-out)}
+.bk-gate.leaving{opacity:0;filter:blur(10px);transform:scale(1.03);pointer-events:none}
+.bk-gate[hidden]{display:none}
+.bk-gate-amb{position:absolute;inset:0;pointer-events:none;transform:translate3d(var(--nx,0px),var(--ny,0px),0);transition:transform .9s var(--bk-motion-ease-glide)}
+.bk-gate-amb i{position:absolute;border-radius:50%;filter:blur(70px);animation:lfGateDrift 26s ease-in-out infinite alternate}
+.bk-gate-amb i:nth-child(1){width:560px;height:560px;left:calc(50% - 470px);top:calc(50% - 360px);background:color-mix(in srgb,var(--bk-glint) 26%,transparent)}
+.bk-gate-amb i:nth-child(2){width:420px;height:420px;left:calc(50% + 40px);top:calc(50% - 40px);background:var(--bk-gate-glow-2);animation-duration:32s;animation-direction:alternate-reverse}
+.bk-gate-amb i:nth-child(3){width:300px;height:300px;left:calc(50% - 60px);top:calc(50% + 120px);background:color-mix(in srgb,var(--bk-accent-bright) 10%,transparent);animation-duration:22s}
+@keyframes lfGateDrift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(40px,-26px) scale(1.06)}100%{transform:translate(-30px,22px) scale(.96)}}
+.bk-gate-col{position:relative;width:100%;max-width:400px;display:grid;justify-items:center;text-align:center;gap:0}
+.bk-gate-col > *{animation:lfGateRise .9s var(--bk-motion-ease-glide) both}
+.bk-gate-col > *:nth-child(2){animation-delay:.08s}.bk-gate-col > *:nth-child(3){animation-delay:.16s}.bk-gate-col > *:nth-child(4){animation-delay:.24s}.bk-gate-col > *:nth-child(5){animation-delay:.32s}.bk-gate-col > *:nth-child(6){animation-delay:.4s}
+@keyframes lfGateRise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.bk-gate-logo{position:absolute;left:50%;bottom:36px;transform:translateX(-50%);height:22px;width:auto;display:block;opacity:.9;animation:lfGateRiseC 1.2s .5s var(--bk-motion-ease-glide) both}
+@keyframes lfGateRiseC{from{opacity:0}to{opacity:.9}}
+.bk-gate-eye{margin:0 0 10px;font-family:var(--bk-font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--bk-text-link)}
+.bk-gate-col h1{margin:0 0 26px;font-family:var(--bk-font-head);font-weight:500;font-size:clamp(20px,2.2vw,24px);line-height:1.25;letter-spacing:0;color:var(--bk-text-title)}
+.bk-gate-sub{margin:0 0 28px;font-family:var(--bk-font-text);font-size:15px;line-height:1.5;color:var(--bk-text-body)}
+.bk-gate-form{width:100%;max-width:300px}
+.bk-gate-field{position:relative;display:flex;align-items:center;gap:6px;height:46px;padding:0 6px 0 16px;gap:2px;border-radius:var(--bk-radius-pill);background:var(--bk-surface-glass);-webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%);border:1px solid color-mix(in srgb,var(--bk-primary) 12%,transparent);box-shadow:0 1px 0 color-mix(in srgb,var(--bk-white) 90%,transparent) inset,0 10px 34px color-mix(in srgb,var(--bk-primary) 8%,transparent);transition:border-color .3s,box-shadow .3s,transform .25s var(--bk-motion-ease-spring)}
+.bk-gate-field:focus-within{border-color:color-mix(in srgb,var(--bk-primary) 34%,transparent);box-shadow:0 1px 0 color-mix(in srgb,var(--bk-white) 90%,transparent) inset,0 0 0 5px color-mix(in srgb,var(--bk-primary) 7%,transparent),0 14px 40px color-mix(in srgb,var(--bk-primary) 12%,transparent)}
+.bk-gate-field.tap{animation:lfGateTap .32s var(--bk-motion-ease-spring)}
+@keyframes lfGateTap{0%{transform:scale(1)}35%{transform:scale(1.018)}100%{transform:scale(1)}}
+.bk-gate-field.bad{animation:lfGateShake .5s cubic-bezier(.36,.07,.19,.97);border-color:color-mix(in srgb,var(--bk-bad) 45%,transparent)}
+@keyframes lfGateShake{10%,90%{transform:translateX(-1px)}20%,80%{transform:translateX(3px)}30%,50%,70%{transform:translateX(-7px)}40%,60%{transform:translateX(7px)}}
+.bk-gate-field input{position:absolute;inset:0;width:100%;height:100%;padding:0 84px 0 16px;border:0;border-radius:inherit;background:transparent;color:transparent;caret-color:transparent;font-size:16px;outline:none;z-index:1}
+.bk-gate-field input::selection{background:transparent}
+.bk-gate-field input:focus,.bk-gate-field input:focus-visible{outline:none!important;box-shadow:none!important}
+.bk-gate-eyebtn:focus-visible,.bk-gate-go:focus-visible{outline:2px solid color-mix(in srgb,var(--bk-primary) 45%,transparent);outline-offset:2px}
+.bk-gate-view{position:relative;flex:1;min-width:0;height:100%;overflow:hidden;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent 0,var(--bk-white) 14px);mask-image:linear-gradient(90deg,transparent 0,var(--bk-white) 14px)}
+.bk-gate-field:not(.over) .bk-gate-view{-webkit-mask-image:none;mask-image:none}
+.bk-gate-track{position:absolute;left:0;top:0;bottom:0;display:flex;align-items:center;gap:6px;white-space:nowrap;transition:transform .35s var(--bk-motion-ease-glide)}
+.bk-gate-ph{position:absolute;left:0;top:50%;transform:translateY(-50%);font-family:var(--bk-font-text);font-size:14px;color:var(--bk-text-muted);transition:opacity .25s,transform .35s var(--bk-motion-ease-glide)}
+.bk-gate-field.has .bk-gate-ph{opacity:0;transform:translate(14px,-50%)}
+.bk-gate-ch{display:inline-grid;place-items:center;flex:0 0 auto;width:7px;height:7px;border-radius:50%;background:var(--bk-primary);animation:lfGatePop .42s var(--bk-motion-ease-spring) both;transition:background .3s,transform .45s var(--bk-motion-ease-glide),opacity .45s}
+.bk-gate-ch.is-txt{width:auto;height:auto;border-radius:0;background:none;font-family:var(--bk-font-head);font-weight:600;font-size:15px;color:var(--bk-text-title);letter-spacing:0;gap:0}
+.bk-gate-track.txt{gap:1px}
+@keyframes lfGatePop{0%{transform:translateY(8px) scale(0);opacity:0}60%{transform:translateY(-2px) scale(1.3);opacity:1}100%{transform:none;opacity:1}}
+.bk-gate-ch.out{animation:lfGateOut .26s var(--bk-motion-ease-out) forwards}
+@keyframes lfGateOut{to{transform:translateY(-6px) scale(0);opacity:0}}
+.bk-gate-field.bad .bk-gate-ch{background:var(--bk-bad)}
+.bk-gate-field.bad .bk-gate-ch.is-txt{background:none;color:var(--bk-bad)}
+.bk-gate-caret{flex:0 0 auto;width:1.5px;height:16px;border-radius:2px;background:var(--bk-primary);opacity:0;margin-left:1px}
+.bk-gate-field:focus-within .bk-gate-caret{animation:lfGateBlink 1.1s steps(1) infinite}
+.bk-gate-field.typing .bk-gate-caret{animation:none;opacity:1}
+@keyframes lfGateBlink{0%,49%{opacity:1}50%,100%{opacity:0}}
+.bk-gate-ripple{position:absolute;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,color-mix(in srgb,var(--bk-glint) 45%,transparent) 0,transparent 70%);animation:lfGateRip .6s var(--bk-motion-ease-out) forwards}
+@keyframes lfGateRip{from{transform:scale(.2);opacity:1}to{transform:scale(2.2);opacity:0}}
+.bk-gate-eyebtn,.bk-gate-go{position:relative;z-index:2;flex:0 0 auto;display:grid;place-items:center;border:0;cursor:pointer;padding:0}
+.bk-gate-eyebtn{width:32px;height:32px;border-radius:50%;background:transparent;color:var(--bk-text-muted);transition:color .2s,background .2s}
+.bk-gate-eyebtn:hover,.bk-gate-eyebtn[aria-pressed=true]{color:var(--bk-text-link);background:color-mix(in srgb,var(--bk-primary) 7%,transparent)}
+.bk-gate-eyebtn svg,.bk-gate-go svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bk-gate-eyebtn .slash{opacity:0;transition:opacity .2s}.bk-gate-eyebtn[aria-pressed=true] .slash{opacity:1}
+.bk-gate-go{width:34px;height:34px;border-radius:50%;background:var(--bk-line);color:var(--bk-text-muted);transition:background .35s,color .35s,transform .35s var(--bk-motion-ease-spring),box-shadow .35s}
+.bk-gate-field.has .bk-gate-go{background:var(--bk-primary);color:var(--bk-text-on-dark);box-shadow:0 4px 12px color-mix(in srgb,var(--bk-primary) 22%,transparent);transform:rotate(0)}
+.bk-gate-field.has .bk-gate-go:hover{background:var(--bk-primary-deep);transform:translateX(2px)}
+.bk-gate-go .ar,.bk-gate-go .ck,.bk-gate-go .sp{grid-area:1/1;transition:opacity .25s,transform .35s var(--bk-motion-ease-spring)}
+.bk-gate-go .ck,.bk-gate-go .sp{opacity:0;transform:scale(.4)}
+.bk-gate-field.busy .bk-gate-go .ar{opacity:0;transform:translateX(8px)}
+.bk-gate-field.busy .bk-gate-go .sp{opacity:1;transform:none;animation:lfGateSpin .8s linear infinite}
+@keyframes lfGateSpin{to{transform:rotate(360deg)}}
+.bk-gate-field.ok .bk-gate-go{background:var(--bk-accent)}
+.bk-gate-field.ok .bk-gate-go .ar,.bk-gate-field.ok .bk-gate-go .sp{opacity:0}
+.bk-gate-field.ok .bk-gate-go .ck{opacity:1;transform:none}
+.bk-gate-field.ok .bk-gate-ch{background:var(--bk-accent)}
+.bk-gate-msg{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);margin:0;font-family:var(--bk-font-text);font-size:14px;color:var(--bk-bad);opacity:0;transform:translateY(-4px);transition:opacity .3s,transform .3s}
+.bk-gate-msg.on{opacity:1;transform:none}
+.bk-gate-foot{margin:26px 0 0;font-family:var(--bk-font-text);font-size:13px;color:var(--bk-text-muted-small)}
+@media (max-width:560px){.bk-gate-logo{bottom:28px}}
+@media (prefers-reduced-motion:reduce){.bk-gate-amb i,.bk-gate-col > *,.bk-gate-ch,.bk-gate-field.tap,.bk-mount{animation:none!important}.bk-gate-amb{transition:none}}
+@media print{.bk-gate{display:none!important}}
+
+/* Dark theme */
+:root{--bk-gate-glow-2:color-mix(in srgb,var(--bk-tint-accent-2) 90%,transparent)}
+html[data-bk-theme=dark]{--bk-gate-glow-2:color-mix(in srgb,var(--bk-accent-2) 20%,transparent);color-scheme:dark}
+html[data-bk-theme=dark] .bk-gate-ch{background:var(--bk-text-link)}
+html[data-bk-theme=dark] .bk-gate-caret{background:var(--bk-text-link)}
+html[data-bk-theme=dark] .bk-gate-ch.is-txt{background:none;color:var(--bk-text-title)}
+html[data-bk-theme=dark] .bk-gate-go{background:var(--bk-border-line)}
+html[data-bk-theme=dark] .bk-gate-field{border-color:var(--bk-border-strong);box-shadow:0 1px 0 color-mix(in srgb,var(--bk-white) 8%,transparent) inset,0 10px 34px color-mix(in srgb,var(--bk-ink-deepest) 40%,transparent)}
+html[data-bk-theme=dark] .bk-gate-amb i:nth-child(1){background:color-mix(in srgb,var(--bk-glint) 16%,transparent)}
+html[data-bk-theme=dark] .bk-gate-amb i:nth-child(3){background:color-mix(in srgb,var(--bk-accent-bright) 8%,transparent)}
+
+/* Refinements: privacy line, larger logo, quiet typing, dots only nudge */
+.bk-gate-logo{height:28px!important;bottom:64px!important}
+.bk-gate-priv{position:absolute;left:0;right:0;bottom:26px;margin:0;text-align:center;font-family:var(--bk-font-text);font-size:12.5px;color:var(--bk-text-muted-small);animation:lfGateRiseC 1.2s .7s var(--bk-motion-ease-glide) both}
+.bk-gate-priv a{color:var(--bk-text-link);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px}
+.bk-gate-field.tap{animation:none!important}
+.bk-gate-ripple{display:none!important}
+.bk-gate-amb{transition:transform 2.4s var(--bk-motion-ease-glide)!important}
+.bk-gate-ch{animation:lfGatePop2 .3s var(--bk-motion-ease-out) both!important}
+.bk-gate-ch.out{animation:lfGateOut .22s var(--bk-motion-ease-out) forwards!important}
+@keyframes lfGatePop2{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+.bk-gate-field.bad{animation:none!important}
+.bk-gate-field.bad .bk-gate-view{animation:lfGateNudge .42s cubic-bezier(.36,.07,.19,.97)}
+@keyframes lfGateNudge{20%,60%{transform:translateX(-2px)}40%,80%{transform:translateX(2px)}}
+@media (prefers-reduced-motion:reduce){.bk-gate-field.bad .bk-gate-view{animation:none}}
+@media (max-width:640px){.bk-gate-priv{padding:0 64px;bottom:22px}.bk-gate-logo{bottom:72px!important}}
+
+/* Logo pair: light logo in light theme, white logo in dark theme */
+.bk-gate .bk-logo-d{display:none}
+html[data-bk-theme=dark] .bk-gate .bk-logo-l{display:none}
+html[data-bk-theme=dark] .bk-gate .bk-logo-d{display:block}

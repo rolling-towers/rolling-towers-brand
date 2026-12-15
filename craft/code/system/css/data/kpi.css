@@ -1,0 +1,31 @@
+/* Rung 1, Number: one figure, its unit, its comparison. The tile wears its measure: color, icon and label together.
+   Set data-bk-measure="volume|connections|devices|revenue|sites" on the tile (or on any ancestor to recolor a whole view). */
+[data-bk-measure="volume"] { --bk-m: var(--bk-measure-volume-strong); --bk-m-text: var(--bk-measure-volume-text); --bk-m-soft: var(--bk-measure-volume-soft); --bk-m-tint: var(--bk-measure-volume-tint); }
+[data-bk-measure="activity"] { --bk-m: var(--bk-measure-activity-strong); --bk-m-text: var(--bk-measure-activity-text); --bk-m-soft: var(--bk-measure-activity-soft); --bk-m-tint: var(--bk-measure-activity-tint); }
+[data-bk-measure="reach"] { --bk-m: var(--bk-measure-reach-strong); --bk-m-text: var(--bk-measure-reach-text); --bk-m-soft: var(--bk-measure-reach-soft); --bk-m-tint: var(--bk-measure-reach-tint); }
+[data-bk-measure="value"] { --bk-m: var(--bk-measure-value-strong); --bk-m-text: var(--bk-measure-value-text); --bk-m-soft: var(--bk-measure-value-soft); --bk-m-tint: var(--bk-measure-value-tint); }
+[data-bk-measure="places"] { --bk-m: var(--bk-measure-places-strong); --bk-m-text: var(--bk-measure-places-text); --bk-m-soft: var(--bk-measure-places-soft); --bk-m-tint: var(--bk-measure-places-tint); }
+
+.bk-kpi {
+  background: var(--bk-surface-card); border: 1px solid var(--bk-border-line); border-radius: var(--bk-radius-md); padding: var(--bk-space-md);
+  display: grid; gap: 6px; align-content: start; min-width: 0; text-align: left; font: inherit; color: inherit; text-decoration: none;
+  transition: border-color var(--bk-motion-duration-base), box-shadow var(--bk-motion-duration-base), background var(--bk-motion-duration-base);
+}
+a.bk-kpi, button.bk-kpi { cursor: pointer; }
+a.bk-kpi:hover, button.bk-kpi:hover { border-color: var(--bk-border-strong); box-shadow: var(--bk-shadow-soft); }
+.bk-kpi[aria-pressed="true"], .bk-kpi.is-active { background: var(--bk-m-tint); border-color: color-mix(in srgb, var(--bk-m) 35%, var(--bk-border-line)); }
+.bk-kpi-head { display: flex; align-items: center; gap: 8px; font-family: var(--bk-font-head); font-weight: var(--bk-font-weight-semibold); font-size: var(--bk-font-size-caption); color: var(--bk-text-muted-small); }
+.bk-kpi-ic { width: 26px; height: 26px; border-radius: var(--bk-radius-sm); display: grid; place-items: center; background: var(--bk-m-tint); color: var(--bk-m); flex: none; }
+.bk-kpi-ic svg { width: 15px; height: 15px; stroke-width: 1.8; }
+.bk-kpi-n { font-family: var(--bk-font-head); font-weight: var(--bk-font-weight-bold); font-size: 28px; line-height: 1.1; color: var(--bk-m-text); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bk-kpi-n small { font-size: 15px; font-weight: var(--bk-font-weight-semibold); margin-left: 3px; }
+.bk-kpi-foot { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: var(--bk-font-size-caption); color: var(--bk-text-muted-small); min-height: 22px; }
+.bk-kpi--soon .bk-kpi-n { color: var(--bk-text-muted); }
+.bk-kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--bk-space-sm); }
+@media (max-width: 560px) { .bk-kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } .bk-kpi-n { font-size: 22px; } .bk-kpi { padding: var(--bk-space-sm); } .bk-kpi-foot { min-height: 50px; align-content: flex-start; } }
+
+/* Measure tiles as the filter (the dashboard and the case study pattern, Jose 2026-12-02): button.bk-kpi tiles switch the chart's measure.
+   Glass tiles; the pressed tile wears its measure tint. Pair with .bk-chart--bare. */
+.bk-kpi--glass { background: var(--bk-surface-glass); border-color: color-mix(in srgb, var(--bk-white) 85%, transparent); -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5); box-shadow: var(--bk-shadow-glass); border-radius: var(--bk-radius-lg); }
+.bk-kpi--glass[aria-pressed="true"] { background: color-mix(in srgb, var(--bk-m-tint) 82%, transparent); border-color: color-mix(in srgb, var(--bk-m) 40%, transparent); box-shadow: 0 0 0 1px color-mix(in srgb, var(--bk-m) 30%, transparent), var(--bk-shadow-soft); }
+.bk-kpi-filter { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--bk-space-sm); }
