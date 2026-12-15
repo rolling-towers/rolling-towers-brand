@@ -21,7 +21,15 @@
     "date": "2026-12-14",
     "by": "Jose",
     "ruling": "Adopt the General Branding Package v1.0 as the Rolling Towers craft (layout, glass, motion, components, briefs, websites, QA). Fonts and colors come only from the identity through the swap layer.",
-    "status": "proposed",
+    "status": "approved",
     "files": "craft/, tokens/"
+  },
+  {
+    "id": "R-004",
+    "date": "2026-12-14",
+    "by": "Jose",
+    "ruling": "Derived roles approved: second color teal moss #367D65 (with #2E6B57 and #6EC4A7), warm ochre #9B6B3B, warm walnut neutrals, craft defaults for states, characters and measures. Quote face stays Work Sans. Walnut #3B2A1E confirmed for titles although slightly darker than the craft ceiling.",
+    "status": "approved",
+    "files": "tokens/rolling-towers.json"
   }
 ]

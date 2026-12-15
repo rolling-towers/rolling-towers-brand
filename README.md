@@ -56,9 +56,6 @@ Scripts and agents read `dist/tokens.flat.json`: role, CSS variable, value, stat
 | `explorer/index.html` | Built: the brand on one page |
 | `tools/` | Build and check |
 
-## Open decisions for Jose
+## Decisions
 
-1. Approve the craft (ruling R-003).
-2. Approve the derived roles marked `proposed` in `tokens/rolling-towers.json`, chiefly the second color (teal moss `#367D65`, since the identity has one hue) and the warm ochre `#9B6B3B`.
-3. A quote face (the craft asks for a handwritten face for real quotes). Work Sans until then.
-4. Walnut titles are slightly darker than the craft's ceiling for title ink. The identity wins on color; confirm.
+All rulings are in `story/rulings.json`. On 2026-12-14 Jose approved the craft (R-003) and every derived role (R-004): teal moss `#367D65` as the second color, warm ochre `#9B6B3B`, Work Sans for quotes, walnut for titles.

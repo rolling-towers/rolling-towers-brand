@@ -10,21 +10,21 @@
     "role": "font-text",
     "css": "--bk-font-text",
     "value": "\"Work Sans\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
-    "status": "derived 2026-12-14, proposed",
+    "status": "approved 2026-12-14",
     "origin": "Brand has one family: craft doc 01 says use it for both roles, contrast by weight (800 titles, 400 body)"
   },
   {
     "role": "font-mono",
     "css": "--bk-font-mono",
     "value": "ui-monospace, \"SF Mono\", Menlo, Consolas, monospace",
-    "status": "derived 2026-12-14, proposed",
+    "status": "approved 2026-12-14",
     "origin": "Brand has no mono face: system monospace only"
   },
   {
     "role": "font-quote",
     "css": "--bk-font-quote",
     "value": "\"Work Sans\", -apple-system, sans-serif",
-    "status": "derived 2026-12-14, proposed",
+    "status": "approved 2026-12-14",
     "origin": "Brand has no handwritten face. Open question for Jose; Work Sans until one is chosen"
   },
   {
@@ -38,14 +38,14 @@
     "role": "primary-light",
     "css": "--bk-primary-light",
     "value": "#588A42",
-    "status": "derived 2026-12-14, proposed",
+    "status": "approved 2026-12-14",
     "origin": "Deep moss, lightness 35 to 40%"
   },
   {
     "role": "primary-deep",
     "css": "--bk-primary-deep",
     "value": "#3E612E",
-    "status": "derived 2026-12-14, proposed",
+    "status": "approved 2026-12-14",
     "origin": "Deep moss, lightness 35 to 28%"
   },
   {
@@ -66,35 +66,35 @@
     "role": "gleam-highlight",
     "css": "--bk-gleam-highlight",
     "value": "#F0F7ED",
-    "status": "derived 2026-12-14, proposed",
+    "status": "approved 2026-12-14",
     "origin": "Moss hue at 95% lightness"
   },
   {
     "role": "accent",
     "css": "--bk-accent",
     "value": "#367D65",
-    "status": "derived 2026-12-14, proposed",
+    "status": "approved 2026-12-14",
     "origin": "Brand has no second hue: moss turned toward teal (hue 160), 4.91:1 on white"
   },
   {
     "role": "accent-deep",
     "css": "--bk-accent-deep",
     "value": "#2E6B57",
-    "status": "derived 2026-12-14, proposed",
+    "status": "approved 2026-12-14",
     "origin": "Accent at 30% lightness, 6.26:1 on white"
   },
   {
     "role": "accent-bright",
     "css": "--bk-accent-bright",
     "value": "#6EC4A7",
-    "status": "derived 2026-12-14, proposed",
+    "status": "approved 2026-12-14",
     "origin": "Accent lifted for dark surfaces"
   },
   {
     "role": "accent-2",
     "css": "--bk-accent-2",
     "value": "#9B6B3B",
-    "status": "derived 2026-12-14, proposed",
+    "status": "approved 2026-12-14",
     "origin": "Warm ochre from the walnut hue, used rarely"
   },
   {
@@ -122,70 +122,70 @@
     "role": "paper",
     "css": "--bk-paper",
     "value": "#FBF8F7",
-    "status": "derived 2026-12-14, proposed",
+    "status": "approved 2026-12-14",
     "origin": "Walnut hue, lightness 97.5%"
   },
   {
     "role": "soft",
     "css": "--bk-soft",
     "value": "#F6F3F1",
-    "status": "derived 2026-12-14, proposed",
+    "status": "approved 2026-12-14",
     "origin": "Walnut hue, lightness 95.5%"
   },
   {
     "role": "line",
     "css": "--bk-line",
     "value": "#ECE7E4",
-    "status": "derived 2026-12-14, proposed",
+    "status": "approved 2026-12-14",
     "origin": "Walnut hue, lightness 91%"
   },
   {
     "role": "line-strong",
     "css": "--bk-line-strong",
     "value": "#DCD5D0",
-    "status": "derived 2026-12-14, proposed",
+    "status": "approved 2026-12-14",
     "origin": "Walnut hue, lightness 84%"
   },
   {
     "role": "ink-body",
     "css": "--bk-ink-body",
     "value": "#574B42",
-    "status": "derived 2026-12-14, proposed",
+    "status": "approved 2026-12-14",
     "origin": "Walnut hue, lightness 30%, 8.43:1 on white"
   },
   {
     "role": "ink-muted",
     "css": "--bk-ink-muted",
     "value": "#8E837B",
-    "status": "derived 2026-12-14, proposed",
+    "status": "approved 2026-12-14",
     "origin": "Walnut hue, lightness 52%, 18 px and larger only"
   },
   {
     "role": "ink-muted-strong",
     "css": "--bk-ink-muted-strong",
     "value": "#766960",
-    "status": "derived 2026-12-14, proposed",
+    "status": "approved 2026-12-14",
     "origin": "Walnut hue, lightness 42%, 5.30:1 on white"
   },
   {
     "role": "ink-chart",
     "css": "--bk-ink-chart",
     "value": "#4C443E",
-    "status": "derived 2026-12-14, proposed",
+    "status": "approved 2026-12-14",
     "origin": "Walnut hue, lightness 27%"
   },
   {
     "role": "warn",
     "css": "--bk-warn",
     "value": "#B07A10",
-    "status": "package default, proposed",
+    "status": "approved 2026-12-14",
     "origin": "craft swap layer"
   },
   {
     "role": "bad",
     "css": "--bk-bad",
     "value": "#B83A50",
-    "status": "package default, proposed",
+    "status": "approved 2026-12-14",
     "origin": "craft swap layer"
   },
   {
@@ -199,63 +199,63 @@
     "role": "char-a-strong",
     "css": "--bk-char-a-strong",
     "value": "#665C99",
-    "status": "derived 2026-12-14, proposed",
+    "status": "approved 2026-12-14",
     "origin": "Client brands we serve (violet)"
   },
   {
     "role": "char-a-soft",
     "css": "--bk-char-a-soft",
     "value": "#A297D8",
-    "status": "derived 2026-12-14, proposed",
+    "status": "approved 2026-12-14",
     "origin": "Client brands, dark surfaces"
   },
   {
     "role": "char-b-strong",
     "css": "--bk-char-b-strong",
     "value": "#3E8C74",
-    "status": "package default, proposed",
+    "status": "approved 2026-12-14",
     "origin": "Partners (logistics, agencies)"
   },
   {
     "role": "char-b-soft",
     "css": "--bk-char-b-soft",
     "value": "#92D3BE",
-    "status": "package default, proposed",
+    "status": "approved 2026-12-14",
     "origin": "Partners, dark surfaces"
   },
   {
     "role": "char-c-strong",
     "css": "--bk-char-c-strong",
     "value": "#3A7F99",
-    "status": "package default, proposed",
+    "status": "approved 2026-12-14",
     "origin": "Marketplaces (Amazon)"
   },
   {
     "role": "char-c-soft",
     "css": "--bk-char-c-soft",
     "value": "#8AC2D8",
-    "status": "package default, proposed",
+    "status": "approved 2026-12-14",
     "origin": "Marketplaces, dark surfaces"
   },
   {
     "role": "char-sub-4-strong",
     "css": "--bk-char-sub-4-strong",
     "value": "#9A814F",
-    "status": "package default, proposed",
+    "status": "approved 2026-12-14",
     "origin": "craft swap layer"
   },
   {
     "role": "measure-reach-strong",
     "css": "--bk-measure-reach-strong",
     "value": "#3D86C2",
-    "status": "package default, proposed",
+    "status": "approved 2026-12-14",
     "origin": "craft swap layer"
   },
   {
     "role": "measure-value-strong",
     "css": "--bk-measure-value-strong",
     "value": "#2B7F6E",
-    "status": "package default, proposed",
+    "status": "approved 2026-12-14",
     "origin": "craft swap layer"
   }
 ]
