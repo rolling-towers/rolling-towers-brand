@@ -1,0 +1,10 @@
+.bk-chip {
+  display: inline-flex; align-items: center; gap: 6px; font-family: var(--bk-font-head); font-weight: var(--bk-font-weight-semibold);
+  font-size: var(--bk-font-size-caption); line-height: 1; padding: 7px 11px; border-radius: var(--bk-radius-pill);
+  background: var(--bk-chip-tint, var(--bk-surface-soft)); color: var(--bk-chip-color, var(--bk-text-title)); white-space: nowrap;
+}
+.bk-chip svg { width: 14px; height: 14px; }
+.bk-chip--live::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--bk-state-ok); box-shadow: 0 0 0 3px color-mix(in srgb, var(--bk-state-ok) 20%, transparent); }
+.bk-chip--soon { color: var(--bk-text-muted-small); background: var(--bk-surface-soft); }
+.bk-chip--bad { color: var(--bk-state-bad); background: color-mix(in srgb, var(--bk-state-bad) 8%, var(--bk-surface-card)); }
+.bk-chip--mono { font-family: var(--bk-font-mono); font-weight: var(--bk-font-weight-semibold); font-variant-numeric: tabular-nums; border-radius: var(--bk-radius-sm); }

@@ -1,0 +1,20 @@
+/* Ranked bars: sites or carriers, largest first, with the comparison as a thin platinum bar under each. Every row is a door. */
+.bk-rank { display: grid; gap: 8px; }
+.bk-rank-row { display: grid; grid-template-columns: minmax(90px, 170px) 1fr auto; gap: 10px; align-items: center; font-size: 14px; text-decoration: none; color: inherit; border: 0; background: none; padding: 3px 4px; border-radius: var(--bk-radius-sm); text-align: left; width: 100%; cursor: pointer; font-family: inherit; }
+.bk-rank-row:hover { background: var(--bk-surface-soft); }
+.bk-rank-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 600; color: var(--bk-text-title); }
+.bk-rank-track { display: grid; gap: 2px; }
+.bk-rank-bar { height: 10px; border-radius: var(--bk-data-chart-bar-radius); background: var(--bk-m); width: var(--w, 0%); transition: width var(--bk-data-chart-transition) var(--bk-motion-ease-glide), background var(--bk-data-chart-transition); }
+.bk-rank-bar--compare { height: 4px; background: var(--bk-data-comparison); width: var(--wc, 0%); }
+.bk-rank-val { font-family: var(--bk-font-mono); font-size: 12.5px; font-weight: 600; color: var(--bk-m-text); font-variant-numeric: tabular-nums; min-width: 74px; text-align: right; }
+/* Stacked share (carrier mix). */
+.bk-share { display: flex; height: 14px; border-radius: var(--bk-radius-pill); overflow: hidden; background: var(--bk-surface-soft); }
+.bk-share i { display: block; height: 100%; transition: width var(--bk-data-chart-transition) var(--bk-motion-ease-glide); }
+.bk-carrier { display: inline-flex; align-items: center; gap: 7px; font-size: var(--bk-font-size-caption); font-weight: 600; color: var(--bk-text-body); }
+.bk-carrier i { width: 9px; height: 9px; border-radius: 50%; display: block; }
+.bk-carrier[data-carrier="s1"] i, .bk-share i[data-carrier="s1"] { background: var(--bk-series-1); }
+.bk-carrier[data-carrier="s2"] i, .bk-share i[data-carrier="s2"] { background: var(--bk-series-2); }
+.bk-carrier[data-carrier="s3"] i, .bk-share i[data-carrier="s3"] { background: var(--bk-series-3); }
+.bk-carrier[data-carrier="other"] i, .bk-share i[data-carrier="other"] { background: var(--bk-series-other); }
+.bk-carrier--soon { color: var(--bk-text-muted); } .bk-carrier--soon i { background: var(--bk-border-strong) !important; }
+@media (max-width: 560px) { .bk-rank-row { grid-template-columns: minmax(0, 42%) 1fr auto; gap: 8px; font-size: 13px; } .bk-rank-val { min-width: 60px; } }

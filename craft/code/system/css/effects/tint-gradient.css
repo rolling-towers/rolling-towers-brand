@@ -1,0 +1,5 @@
+/* White to tint at 165 degrees, by character or by measure. Pairs with .bk-card--tint. */
+[data-bk-character="a"] { --bk-card-tint: var(--bk-char-a-tint); --bk-icon-tint: var(--bk-char-a-tint); --bk-icon-color: var(--bk-char-a-strong); --bk-chip-tint: var(--bk-char-a-tint); }
+[data-bk-character="b"] { --bk-card-tint: var(--bk-char-b-tint); --bk-icon-tint: var(--bk-char-b-tint); --bk-icon-color: var(--bk-char-b-strong); --bk-chip-tint: var(--bk-char-b-tint); }
+[data-bk-character="c"] { --bk-card-tint: var(--bk-char-c-tint); --bk-icon-tint: var(--bk-char-c-tint); --bk-icon-color: var(--bk-char-c-strong); --bk-chip-tint: var(--bk-char-c-tint); }
+[data-bk-character="brand"] { --bk-card-tint: var(--bk-char-brand-tint); --bk-icon-tint: var(--bk-char-brand-tint); --bk-icon-color: var(--bk-char-brand-strong); --bk-chip-tint: var(--bk-char-brand-tint); }

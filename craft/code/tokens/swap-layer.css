@@ -1,0 +1,58 @@
+/* =====================================================================================
+   SWAP LAYER: the only place the target brand's fonts and colors go.
+   Every other file in this package reads these roles through var(--bk-...).
+   Fill each value from the target brand's own tokens. Read docs/01_TOKENS.md first:
+   it explains each role, how to pick it from a palette and how to check contrast.
+   The placeholder values below are a neutral graphite demo so pages render before you swap.
+   ===================================================================================== */
+:root {
+  /* ---------- FONTS ---------- */
+  --bk-font-head:  "TARGET-DISPLAY-FONT", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; /* headings, labels, buttons, chips, nav, figures. Geometric, heavy weights 500-800 */
+  --bk-font-text:  "TARGET-BODY-FONT", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;    /* body copy. Rounded or humanist, weights 400/600/700 */
+  --bk-font-mono:  "TARGET-MONO-FONT", ui-monospace, monospace;                                       /* small readouts, counters, sources, timestamps */
+  --bk-font-quote: "TARGET-QUOTE-FONT", "Segoe Print", "Bradley Hand", cursive;                       /* real people's quotes only: a legible handwritten face */
+
+  /* ---------- PRIMARY FAMILY ---------- */
+  --bk-primary:         #3B4A63; /* dominant brand color: links, system button, active states, gleam base. >= 4.5:1 on white */
+  --bk-primary-light:   #4C5E7D; /* primary, ~10% lighter: top of the pill button gradient */
+  --bk-primary-deep:    #2E3A4F; /* primary, ~15% darker: bottom of the pill button gradient */
+  --bk-brand-ink:       #2B2F45; /* deep brand-tinted ink: ALL titles, button hover. Never pure black, never darker than ~#2B3245 by luminance */
+  --bk-glint:           #9DB0CF; /* light, airy version of primary: gleam band edges, glows, dark-mode links */
+  --bk-gleam-highlight: #EEF2F8; /* near-white tinted with primary: the bright center of the gleam sweep */
+
+  /* ---------- ACCENTS ---------- */
+  --bk-accent:        #2F8F80; /* second brand color: success, live dots, focus ring, featured borders */
+  --bk-accent-deep:   #22695F; /* accent darkened to pass 4.5:1 on white: small accent text */
+  --bk-accent-bright: #5CC9B4; /* accent lifted for dark surfaces: focus ring on dark, progress lines */
+  --bk-accent-2:      #6B4C9A; /* third color: one measure or character, ambient glows. Used sparingly */
+
+  /* ---------- DEEP SURFACES ---------- */
+  --bk-ink-deepest: #14161F; /* "today" marker, map ink, deepest shadows tint */
+  --bk-dark:        #151A2B; /* dark mode page, dark cinematic hero panels */
+
+  /* ---------- NEUTRALS (cool or warm, match the primary's temperature) ---------- */
+  --bk-chalk:            #FBFAF8; /* warm near-white page for briefs and decks */
+  --bk-paper:            #F6F7F9; /* tinted panel surface */
+  --bk-soft:             #F2F3F6; /* chip and tab track fill */
+  --bk-line:             #E6E8EC; /* hairline borders */
+  --bk-line-strong:      #C9CED8; /* hover borders, ghost button outline */
+  --bk-ink-body:         #4A505E; /* body text, >= 4.5:1 on white */
+  --bk-ink-muted:        #7A808F; /* marks and text >= 18px only */
+  --bk-ink-muted-strong: #646A78; /* small muted text, >= 4.5:1 on white */
+  --bk-ink-chart:        #3B404D; /* neutral chart ink: axes, crosshairs, labels */
+
+  /* ---------- STATES ---------- */
+  --bk-warn: #B07A10;
+  --bk-bad:  #B83A50; /* negative only: risk, failure, "before" state. Never decorative */
+
+  /* ---------- CHARACTERS: recurring entities of the brand's world (see docs/01 section 4) ---------- */
+  --bk-char-brand-soft: #6A82AD; /* the brand itself on dark surfaces (strong = primary) */
+  --bk-char-a-strong: #6269A0;  --bk-char-a-soft: #9AA0D6;  /* character A (e.g. customers, venues, locations) */
+  --bk-char-b-strong: #3E8C74;  --bk-char-b-soft: #92D3BE;  /* character B (e.g. partners) */
+  --bk-char-c-strong: #3A7F99;  --bk-char-c-soft: #8AC2D8;  /* character C (e.g. a third party the brand works with) */
+  --bk-char-sub-4-strong: #9A814F;                          /* a sub type that needs its own warm hue */
+
+  /* ---------- MEASURES: numbers the brand reports, each with one color (docs/12) ---------- */
+  --bk-measure-reach-strong: #3D86C2; /* a cyan-blue measure */
+  --bk-measure-value-strong: #2B7F6E; /* a deep green-teal measure (money or value) */
+}

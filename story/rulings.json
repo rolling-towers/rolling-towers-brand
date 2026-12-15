@@ -1,0 +1,27 @@
+[
+  {
+    "id": "R-001",
+    "date": "2026-11-14",
+    "by": "Jose",
+    "ruling": "Rolling Towers identity v0.1: pinwheel symbol (three towers, one accent), lowercase wordmark in Work Sans 500, ink #18202B, accent #2457D6, paper #F4F5F2.",
+    "status": "retired",
+    "retired_by": "R-002",
+    "files": "archive/v0.1-2026-11-14/"
+  },
+  {
+    "id": "R-002",
+    "date": "2026-11-29",
+    "by": "Jose",
+    "ruling": "Rolling Towers identity v1.0 \"Moss and walnut\": flat duotone, symbol tilted 10 degrees, accent tower on top, r and t of the wordmark in the accent. Light: deep moss #4E7A3A, walnut #3B2A1E, cream paper #F7F2E8. Dark: moss #93C46E, cream #F2EBDD, soil #16130F. Never for Living Balance or Living Oro customer-facing material.",
+    "status": "approved",
+    "files": "identity/"
+  },
+  {
+    "id": "R-003",
+    "date": "2026-12-14",
+    "by": "Jose",
+    "ruling": "Adopt the General Branding Package v1.0 as the Rolling Towers craft (layout, glass, motion, components, briefs, websites, QA). Fonts and colors come only from the identity through the swap layer.",
+    "status": "proposed",
+    "files": "craft/, tokens/"
+  }
+]

@@ -1,0 +1,15 @@
+/* Section rail for data documents: fixed on desktop, a sticky row of chips below 1100 px. Highlights the panel in view. */
+.bk-doc { display: grid; grid-template-columns: 248px minmax(0, 1fr); gap: var(--bk-space-xl); align-items: start; }
+.bk-rail { position: sticky; top: 16px; display: grid; gap: 4px; padding: var(--bk-space-md); border: 1px solid var(--bk-border-line); border-radius: var(--bk-radius-lg); background: var(--bk-surface-card); }
+.bk-rail-title { font-family: var(--bk-font-head); font-weight: var(--bk-font-weight-bold); font-size: 14px; color: var(--bk-text-title); margin-bottom: 6px; }
+.bk-rail a { display: flex; gap: 10px; align-items: baseline; text-decoration: none; padding: 7px 9px; border-radius: var(--bk-radius-sm); font-size: 14px; color: var(--bk-text-body); font-weight: 600; }
+.bk-rail a b { font-family: var(--bk-font-mono); font-size: 11px; color: var(--bk-text-muted-small); font-weight: 600; }
+.bk-rail a:hover { background: var(--bk-surface-soft); }
+.bk-rail a[aria-current="true"] { background: var(--bk-tint-primary); color: var(--bk-text-title); }
+.bk-panel { display: grid; gap: var(--bk-space-md); padding-block: var(--bk-space-xl); scroll-margin-top: 72px; }
+.bk-kicker { font-family: var(--bk-font-mono); font-size: 12px; font-weight: 600; color: var(--bk-text-muted-small); letter-spacing: var(--bk-font-tracking-mono); }
+@media (max-width: 1100px) {
+  .bk-doc { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .bk-rail { top: 0; z-index: 15; display: flex; overflow-x: auto; scrollbar-width: none; border-radius: 0; border-inline: 0; border-top: 0; padding: 8px var(--bk-space-gutter); margin-inline: calc(-1 * var(--bk-space-gutter)); }
+  .bk-rail-title { display: none; } .bk-rail a { flex: none; white-space: nowrap; }
+}

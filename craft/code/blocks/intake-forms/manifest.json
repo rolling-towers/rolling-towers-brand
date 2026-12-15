@@ -1,0 +1,9 @@
+{
+  "title": "Intake forms",
+  "change_requests": [],
+  "notes": [
+    "Three separate blocks, kept as Jose decided. Each has its own markup, CSS, script, preview and picture.",
+    "Sending is done by the shared site script, which posts the fields to /lead-intake. The previews and the working samples send nothing.",
+    "The operadores extract is the whole #reunion section: form, the two links to the other audiences and the references line."
+  ]
+}

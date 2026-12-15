@@ -1,0 +1,11 @@
+/* Rung 3, Meaning: the Key takeaway. One plain sentence produced by a rule, never a topic label. Calm, even when the news is not good. */
+.bk-insight { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; align-items: start; background: var(--bk-m-tint, var(--bk-tint-primary)); border-radius: var(--bk-radius-md); padding: 13px 15px; transition: background var(--bk-data-chart-transition); }
+.bk-insight-label { grid-column: 1 / -1; font-family: var(--bk-font-head); font-weight: var(--bk-font-weight-semibold); font-size: 11.5px; letter-spacing: var(--bk-font-tracking-label); text-transform: uppercase; color: var(--bk-m-text, var(--bk-text-link)); }
+.bk-insight-ic { color: var(--bk-m, var(--bk-primary)); margin-top: 2px; }
+.bk-insight-ic svg { width: 18px; height: 18px; }
+.bk-insight-text { font-family: var(--bk-font-head); font-weight: var(--bk-font-weight-semibold); font-size: 16px; line-height: 1.4; color: var(--bk-text-title); min-height: 2.8em; }
+.bk-insight-door { grid-column: 2; font-size: var(--bk-font-size-caption); font-weight: 600; min-height: 21px; display: block; }
+@media (max-width: 560px) { .bk-insight-text { min-height: 4.2em; } }
+.bk-source { font-size: 12px; color: var(--bk-text-muted-small); }
+.bk-empty { border: 1px dashed var(--bk-border-strong); border-radius: var(--bk-radius-md); padding: var(--bk-space-xl); text-align: center; color: var(--bk-text-muted-small); font-size: var(--bk-font-size-small); }
+.bk-export { display: flex; gap: 8px; justify-content: flex-end; }

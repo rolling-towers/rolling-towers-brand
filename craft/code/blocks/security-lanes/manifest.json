@@ -1,0 +1,12 @@
+{
+  "title": "Security: separate lanes",
+  "behavior": [
+    "Everything is visible from the start; there is no scroll-driven reveal and no pinned scroll room after the block.",
+    "When the block is 45% in view, step 1 is selected, then the next step every 2 seconds, holding on step 4. Leaving the block upward resets it.",
+    "Step 1: the network frame gets a strong outline; everything inside it is dimmed (opacity .22, desaturated).",
+    "Each step brings its own layer to full strength; layers still to come stay dimmed.",
+    "Hover or click on a step selects it and stops the timer.",
+    "A glass pane glides between the four steps on the left."
+  ],
+  "change_requests": []
+}

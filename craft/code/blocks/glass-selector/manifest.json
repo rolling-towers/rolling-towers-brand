@@ -1,0 +1,7 @@
+{
+  "title": "Glass selector and segmented controls",
+  "change_requests": [],
+  "notes": [
+    "The extract is the whole #tipos-socio section: the selector with its four panels and the MSP program card under it. The gliding selector itself is .tp-tabs, .tp-tab, .tp-glide and .tp-panel."
+  ]
+}

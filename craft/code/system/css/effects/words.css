@@ -1,0 +1,4 @@
+/* Words: a headline enters word by word. js wraps each word in .bk-w and keeps Wi-Fi and {{PRODUCT}} unbroken. */
+.bk-words .bk-w { display: inline-block; transition: transform var(--bk-motion-duration-words) var(--bk-motion-ease-out), opacity var(--bk-motion-duration-words), filter var(--bk-motion-duration-words); transition-delay: calc(var(--bk-w-i, 0) * 55ms); }
+.bk-anim .bk-words:not(.is-in) .bk-w { transform: translateY(var(--bk-motion-words-distance)); opacity: 0; filter: blur(var(--bk-motion-words-blur)); }
+@media (prefers-reduced-motion: reduce) { .bk-anim .bk-words:not(.is-in) .bk-w { transform: none; opacity: 1; filter: none; } }

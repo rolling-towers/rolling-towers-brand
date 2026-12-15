@@ -1,0 +1,15 @@
+{
+  "title": "Navigation bar",
+  "behavior": [
+    "Fixed glass pill bar, wide at the top and narrower once the page scrolls; a reading-progress line is born in the rounded corner and wraps it.",
+    "Hover moves a glass glide behind the item; items with children open a mega panel: one column up to 5 items, two up to 8, three beyond, each item with a Lucide icon tile, a title and an optional one-line description.",
+    "Panels and phone groups wear the character color of the item (venues character A color, partners accent-bright); the rest stay {{BRAND}} blue.",
+    "Language toggle (EN, ES) and a theme switch (sun and moon) that saves the choice in localStorage and follows the system setting when nothing is saved.",
+    "Booking button: flat Primary pill with an arrow chip, no spinning beam (Jose, 2026-12-08). Uses the newest booking link and rewrites older ones on the page.",
+    "Over a photo or dark block while scrolled, the glass gets more body so text stays readable.",
+    "Dark-hero state (Jose, 2026-12-13): before scrolling, over a dark hero, the bar turns to light ink with a white logo; it returns to the standard glass once the page scrolls or the phone menu opens.",
+    "Dark mode: dark glass bar, light ink, dark mega panel, dark phone sheet (LATAM rules of 2026-12-06).",
+    "Phone: menu button opens a full-screen sheet with collapsible groups, language buttons and the booking button."
+  ],
+  "change_requests": []
+}

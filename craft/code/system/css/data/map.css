@@ -1,0 +1,21 @@
+/* Maps of live venues (Jose, 2026-12-02, the case story case story).
+   U.S. map: state lines, major rivers and lakes, and discrete dots kept a small gap apart so clusters read as clusters.
+   No neon glow, no blur, no merged blobs. Build paths with d3-geo (Albers, parallels 29.5 and 45.5), us-atlas states and
+   Natural Earth rivers; space the dots before rendering (minimum distance about two dot diameters).
+   City map: a real street map (MapLibre on OpenFreeMap Positron) recolored with js/map-style.js and the data.map tokens,
+   dots offset a few dozen meters for privacy, no venue names, and a glass counter panel. */
+.bk-usmap svg { width: 100%; height: auto; display: block; overflow: visible; }
+.bk-usmap .bk-us-land { fill: color-mix(in srgb, var(--bk-primary) 5%, var(--bk-surface-card)); stroke: color-mix(in srgb, var(--bk-primary) 26%, transparent); stroke-width: 1.1; stroke-linejoin: round; }
+.bk-usmap .bk-us-states { fill: none; stroke: color-mix(in srgb, var(--bk-primary) 20%, transparent); stroke-width: .7; stroke-linejoin: round; }
+.bk-usmap .bk-us-lakes { fill: color-mix(in srgb, var(--bk-glint) 22%, var(--bk-surface-card)); }
+.bk-usmap .bk-us-river { fill: none; stroke: color-mix(in srgb, var(--bk-glint) 55%, transparent); stroke-linecap: round; stroke-linejoin: round; }
+.bk-map-dot { fill: var(--bk-accent); stroke: var(--bk-surface-card); stroke-width: 1; opacity: 0; transform-box: fill-box; transform-origin: center; transform: scale(.2); transition: opacity .45s, transform .55s var(--bk-motion-ease-spring); }
+.bk-map-dot.is-on { opacity: 1; transform: none; }
+.bk-map-dot--focus { fill: var(--bk-primary); }
+[data-bk-theme="dark"] .bk-map-dot, .dark .bk-map-dot { fill: var(--bk-accent-bright); stroke: var(--bk-surface-page); }
+[data-bk-theme="dark"] .bk-map-dot--focus, .dark .bk-map-dot--focus { fill: var(--bk-text-link); }
+@media (prefers-reduced-motion: reduce) { .bk-map-dot { transition: none; } }
+.bk-citymap { position: relative; height: clamp(440px, 62vh, 640px); border-radius: var(--bk-radius-xl); overflow: hidden; isolation: isolate; background: var(--bk-data-map-land); }
+.bk-citymap-gl { position: absolute !important; inset: 0; width: 100%; height: 100%; }
+.bk-citymap-hud { position: absolute; z-index: 3; left: 16px; top: 16px; display: grid; gap: 8px; padding: 14px 16px; border-radius: var(--bk-radius-lg); min-width: 220px; }
+.bk-citymap-hud .bk-kpi-n { font-size: 30px; }

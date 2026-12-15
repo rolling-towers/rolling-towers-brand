@@ -1,0 +1,11 @@
+{
+  "title": "Activation timeline (Gantt)",
+  "behavior": [
+    "Four stages as rows (quick check, carrier approval, remote setup, live and ongoing), each with its character color, icon, title and one line.",
+    "In view, the bars grow in sequence while a day counter runs from Day 0 to the go-live day (about 3.4 s), with a glowing 'now' line.",
+    "After the run, the counter reads 'Day N · Live for M days'; the live bar keeps going past the page edge with a slow shimmer, and extra week labels fade out.",
+    "Scrolling (brief) or autoplay every 1.7 s (slides) steps through each stage: the current row stays bright, the others dim, the counter names the stage.",
+    "Hovering a stage label jumps to its start; hovering the track moves the 'now' line to that day.",
+    "Carrier chips below: live today vs targeted, with 'targets, not commitments'. In Spanish external copy the chips carry no carrier names."
+  ]
+}

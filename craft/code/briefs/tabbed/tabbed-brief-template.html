@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="Irure in" />
+<title>Ex ea commodo consequat duis aute</title>
+<meta name="description" content="Reprehenderit voluptate velit esse cillum fugiat" />
+<meta name="robots" content="Nulla" />
+<link rel="preconnect" href="#">
+<link rel="preconnect" href="#" crossorigin>
+<link href="#" rel="stylesheet">
+<style>
+  /* =====================================================================
+     {{BRAND}} KEYNOTE DESIGN SYSTEM (v2). See DESIGN_SYSTEM.md in this folder.
+     RULES: (1) Never overlay text on a photo. Image blocks and text blocks
+     are always separate; the only thing allowed over a photo is the {{BRAND}}
+     logo, in a corner. (2) Draw attention with subtle motion, gleam, and
+     glow, not loud color. No yellow/retired-gold as an attention device. Accent =
+     metallic platinum (silver) + light metallic green (from Accent).
+     (3) Wider, more spacious layout. (4) Content blurs into place on scroll.
+     Reusable classes: .gleam-text (platinum, dark bg) .signal-gleam (blue,
+     light bg) .metal .reveal .glow .lift . The light-gleam sweep goes on a
+     POWER WORD inside a heading, NEVER on a button / CTA. All motion is
+     disabled under prefers-reduced-motion.
+     ===================================================================== */
+  :root{
+    --primary:var(--bk-primary);
+    --brand-ink:var(--bk-brand-ink);
+    --night:color-mix(in srgb, var(--bk-ink-deepest) 80%, black);
+    --retired-gold:color-mix(in srgb, var(--bk-warn) 75%, white);        /* retained for legacy only; NOT an attention device */
+    --accent:var(--bk-accent);        /* brand Accent = basis for the metallic green */
+    --magenta:var(--bk-bad);
+    --accent-2:var(--bk-accent-2);
+    --white:#fff;
+    /* Metallic accent system */
+    --pl-1:color-mix(in srgb, var(--bk-primary-deep) 45%, white); --pl-2:color-mix(in srgb, var(--bk-primary-deep) 25%, white); --pl-3:color-mix(in srgb, var(--bk-primary) 10%, white); --pl-4:#fff;       /* platinum gleam */
+    --gr-1:color-mix(in srgb, var(--bk-measure-value-strong) 85%, white); --gr-2:color-mix(in srgb, var(--bk-accent) 70%, white); --gr-3:color-mix(in srgb, var(--bk-char-b-soft) 85%, white); --gr-soft:color-mix(in srgb, color-mix(in srgb, var(--bk-accent) 70%, white) 20%, transparent); /* light metallic green */
+    --bg:color-mix(in srgb, var(--bk-primary) 5%, white);
+    --paper:#fff;
+    --ink:var(--bk-brand-ink); /* title color, GP-04 2026-11-28; all values: dist/targets/brief.css in the brand repository */
+    --body:var(--bk-ink-body);
+    --muted:var(--bk-ink-muted);
+    --line:var(--bk-line);
+    --soft:var(--bk-soft);
+    --shadow:0 18px 50px color-mix(in srgb, color-mix(in srgb, var(--bk-ink-deepest) 80%, black) 14%, transparent);
+    --shadow-soft:0 6px 20px color-mix(in srgb, var(--bk-primary) 8%, transparent);
+    --wrap:1140px;         /* wider layout for more breathing room */
+    --head:var(--bk-font-head);
+    --body-font:var(--bk-font-text);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    font-family:var(--body-font);
+    background:var(--bg);
+    color:var(--body);
+    line-height:1.6;
+    font-size:16px;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4,.eyebrow,.tab-btn,.stat-n,.cta-name{font-family:var(--head)}
+  .page{padding:28px 18px 60px}
+  .wrap{max-width:var(--wrap);margin:0 auto}
+  .nowrap{white-space:nowrap}
+
+  /* ---------- KEYNOTE FEATURE CLASSES (reusable) ---------- */
+  /* Light gleam: a bright band slowly travels across metallic text. */
+  .gleam-text{
+    background:linear-gradient(100deg,var(--pl-1) 0%,var(--pl-2) 26%,var(--pl-4) 47%,var(--pl-4) 53%,var(--pl-2) 72%,var(--pl-1) 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+    background-size:220% 100%;animation:gleam 7s ease-in-out infinite;
+  }
+  @keyframes gleam{0%{background-position:125% 0}55%,100%{background-position:-25% 0}}
+  /* Blue "signal gleam" for a power word in a LIGHT-background heading (matches
+     the homepage high-traffic treatment). Gleam goes on TEXT, never on a CTA. */
+  .signal-gleam{background:linear-gradient(115deg,var(--bk-primary) 0%,color-mix(in srgb, var(--bk-char-brand-soft) 90%, white) 35%,color-mix(in srgb, var(--bk-glint) 85%, white) 50%,color-mix(in srgb, var(--bk-char-brand-soft) 90%, white) 65%,var(--bk-primary) 100%);
+    background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+    animation:gleam 6s ease-in-out infinite alternate;filter:drop-shadow(0 0 10px color-mix(in srgb, color-mix(in srgb, var(--bk-char-brand-soft) 80%, white) 16%, transparent));padding-bottom:.04em}
+  .accent{background:linear-gradient(100deg,var(--gr-1),var(--gr-2) 50%,var(--gr-1));
+    -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+  /* Surface light sweep. Add data-autoshine for a slow periodic sweep. */
+  .shine{position:relative;overflow:hidden}
+  .shine::after{content:"";position:absolute;top:0;left:-160%;width:55%;height:100%;
+    background:linear-gradient(100deg,transparent,rgba(255,255,255,.38),transparent);transform:skewX(-18deg);pointer-events:none}
+  .shine:hover::after{animation:sweep 1.05s ease}
+  .shine[data-autoshine]::after{animation:sweep 6.5s ease-in-out infinite}
+  @keyframes sweep{from{left:-160%}to{left:170%}}
+  /* Scroll reveal: blur + rise into place. */
+  .reveal{opacity:0;transform:translateY(20px);filter:blur(10px);
+    transition:opacity .85s ease, transform .85s cubic-bezier(.2,.7,.2,1), filter .85s ease;will-change:opacity,transform,filter}
+  .reveal.in{opacity:1;transform:none;filter:blur(0)}
+  /* Subtle green glow for the one or two attention items. */
+  .glow{animation:glowpulse 5s ease-in-out infinite}
+  @keyframes glowpulse{
+    0%,100%{box-shadow:0 0 0 1px color-mix(in srgb, color-mix(in srgb, var(--bk-accent) 70%, white) 16%, transparent),0 0 18px color-mix(in srgb, color-mix(in srgb, var(--bk-accent) 70%, white) 12%, transparent),var(--shadow)}
+    50%{box-shadow:0 0 0 1px color-mix(in srgb, color-mix(in srgb, var(--bk-accent) 70%, white) 30%, transparent),0 0 34px color-mix(in srgb, color-mix(in srgb, var(--bk-accent) 70%, white) 24%, transparent),var(--shadow)}
+  }
+  /* Gentle hover lift. */
+  .lift{transition:transform .25s ease, box-shadow .25s ease}
+  .lift:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+
+  /* ---------- PHOTO HERO PATTERN (when a brief leads with a photo) ----------
+     Image block and text block are SEPARATE. The photo carries ONLY the logo
+     in a corner. All wording lives in the .hero-panel beneath it. */
+  .hero{border-radius:22px;overflow:hidden;box-shadow:var(--shadow);background:var(--night)}
+  .hero-media{position:relative;height:340px;overflow:hidden}
+  .hero-media img.hero-img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.04);animation:slowzoom 18s ease-in-out infinite alternate}
+  @keyframes slowzoom{from{transform:scale(1.04)}to{transform:scale(1.10)}}
+  .hero-logo{position:absolute;top:22px;left:26px;height:26px;width:auto;filter:drop-shadow(0 2px 10px rgba(0,0,0,.55))}
+  .hero-media::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,color-mix(in srgb, color-mix(in srgb, var(--bk-ink-deepest) 80%, black) 45%, transparent) 0%,transparent 38%);pointer-events:none}
+  .hero-panel{position:relative;padding:34px 40px 36px;background:
+      radial-gradient(680px circle at 88% 0%, color-mix(in srgb, color-mix(in srgb, var(--bk-accent) 70%, white) 14%, transparent), transparent 56%),
+      linear-gradient(135deg,var(--night) 0%,var(--brand-ink) 100%);color:var(--white)}
+  @media(max-width:680px){.hero-media{height:220px}.hero-logo{height:19px;top:16px;left:18px}.hero-panel{padding:26px 22px 28px}}
+  .placeholder{background:color-mix(in srgb, color-mix(in srgb, var(--bk-warn) 75%, white) 18%, transparent);border-bottom:1px dashed var(--retired-gold);border-radius:3px;padding:0 2px}
+
+  /* Header */
+  .header{
+    background:linear-gradient(135deg,var(--primary) 0%,var(--brand-ink) 100%);
+    border-radius:18px;
+    padding:40px 38px 36px;
+    color:var(--white);
+    position:relative;
+    overflow:hidden;
+  }
+  .header::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:radial-gradient(520px circle at 90% 0%, color-mix(in srgb, color-mix(in srgb, var(--bk-primary) 10%, white) 16%, transparent), transparent 55%);
+    pointer-events:none;
+  }
+  .header-top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px;position:relative}
+  .header-top img{height:24px;width:auto;display:block}
+  .shared-by{font-size:12px;color:rgba(255,255,255,.78);letter-spacing:.05em;text-transform:uppercase;text-align:right;line-height:1.5}
+  @media(max-width:680px){
+    .header{padding:28px 22px 26px}
+    .header-top{margin-bottom:20px;align-items:flex-start}
+    .header-top img{height:17px}
+    .shared-by{font-size:9.5px;letter-spacing:.04em;color:rgba(255,255,255,.66)}
+  }
+  .eyebrow{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--bk-line-strong);margin-bottom:14px;position:relative}
+  .metal{
+    background:linear-gradient(115deg,color-mix(in srgb, var(--bk-primary-deep) 35%, white) 0%,color-mix(in srgb, var(--bk-primary) 10%, white) 28%,#fff 50%,color-mix(in srgb, var(--bk-primary) 20%, white) 72%,color-mix(in srgb, var(--bk-primary-deep) 45%, white) 100%);
+    -webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;color:transparent;
+  }
+  .header h1{font-size:clamp(26px,3.9vw,36px);font-weight:700;line-height:1.18;margin-bottom:16px;position:relative}
+  .hero-copy{font-size:16px;line-height:1.62;color:rgba(255,255,255,.92);max-width:840px;position:relative}
+  .hero-copy span{display:block}
+  .hero-copy span + span{margin-top:2px}
+
+  /* Tabs */
+  .tabs{
+    position:sticky;top:0;z-index:50;
+    margin:22px 0 26px;
+    background:color-mix(in srgb, var(--bk-paper) 90%, transparent);
+    backdrop-filter:saturate(140%) blur(14px);
+    -webkit-backdrop-filter:saturate(140%) blur(14px);
+    border-radius:14px;
+    border:1px solid var(--line);
+    box-shadow:var(--shadow-soft);
+  }
+  .tabs-inner{display:flex;gap:4px;overflow-x:auto;padding:8px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .tabs-inner::-webkit-scrollbar{display:none}
+  .tab-btn{
+    appearance:none;border:0;background:transparent;cursor:pointer;
+    font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--muted);padding:10px 16px;border-radius:9px;white-space:nowrap;
+    transition:background .2s,color .2s;
+  }
+  .tab-btn:hover{color:var(--primary);background:color-mix(in srgb, var(--bk-primary) 6%, transparent)}
+  .tab-btn.active{color:var(--white);background:var(--primary)}
+  .panel{display:none}
+  .panel.active{display:block;animation:fade .25s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  /* Cards and sections */
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:30px 30px;box-shadow:var(--shadow-soft)}
+  .card + .card{margin-top:18px}
+  .card h2{font-size:21px;font-weight:700;color:var(--ink);margin-bottom:14px}
+  .card h3{font-size:16px;font-weight:600;color:var(--ink);margin:20px 0 8px}
+  .card p{margin-bottom:12px}
+  .card p:last-child{margin-bottom:0}
+  .tag{display:inline-block;font-family:var(--head);font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--primary);background:color-mix(in srgb, var(--bk-primary) 8%, transparent);padding:5px 12px;border-radius:999px;margin-bottom:14px}
+
+  /* Stats */
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-top:8px}
+  .stat{background:var(--soft);border:1px solid var(--line);border-radius:13px;padding:18px 16px;text-align:center}
+  .stat-n{font-size:25px;font-weight:700;color:var(--primary);line-height:1.1}
+  .stat-l{font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.4}
+
+  /* Two-column grids */
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:680px){.grid-2{grid-template-columns:1fr}}
+  .mini{background:var(--soft);border:1px solid var(--line);border-radius:13px;padding:18px 18px}
+  .mini h4{font-size:14.5px;font-weight:600;color:var(--ink);margin-bottom:6px}
+  .mini p{font-size:14.5px;margin:0}
+
+  /* Steps */
+  .steps{counter-reset:step;display:grid;gap:12px;margin-top:6px}
+  .step{display:flex;gap:14px;align-items:flex-start;background:var(--soft);border:1px solid var(--line);border-radius:13px;padding:16px 18px}
+  .step::before{
+    counter-increment:step;content:counter(step);
+    font-family:var(--head);font-weight:700;font-size:14px;color:var(--white);
+    background:var(--primary);min-width:28px;height:28px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;margin-top:2px;
+  }
+  .step p{font-size:15px;margin:0}
+  .step b{color:var(--ink)}
+
+  /* Diagram */
+  .diagram{margin-top:14px;border:1px solid var(--line);border-radius:14px;padding:22px;background:var(--soft)}
+  .diagram-title{font-family:var(--head);font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:center;margin-bottom:16px}
+  .lanes{display:grid;grid-template-columns:1.4fr .9fr;gap:14px}
+  @media(max-width:680px){.lanes{grid-template-columns:1fr}}
+  .lane{border-radius:12px;padding:16px;border:1px solid var(--line);background:var(--white)}
+  .lane.right{border:1.5px solid var(--primary);background:color-mix(in srgb, var(--bk-primary) 4%, transparent)}
+  .lane h4{font-family:var(--head);font-size:13.5px;font-weight:700;margin-bottom:10px}
+  .lane.left h4{color:var(--ink)}
+  .lane.right h4{color:var(--primary)}
+  .lane ul{list-style:none;display:grid;gap:6px}
+  .lane li{font-size:13.5px;background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:7px 10px}
+  .lane.right li{background:var(--white)}
+  .lane-sep{font-size:12px;color:var(--muted);text-align:center;margin-top:12px;line-height:1.5}
+
+  /* Checklist */
+  .checks{list-style:none;display:grid;gap:9px;margin-top:6px}
+  .checks li{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+  .checks li::before{content:"";min-width:18px;height:18px;margin-top:3px;border-radius:50%;background:var(--accent);
+    -webkit-mask:url(assets/placeholder) center/contain no-repeat;
+    mask:url(assets/placeholder) center/contain no-repeat}
+
+  /* QA pairs */
+  .qa{display:grid;gap:12px;margin-top:6px}
+  .qa-item{background:var(--soft);border:1px solid var(--line);border-radius:13px;padding:16px 18px}
+  .qa-item h4{font-size:15px;font-weight:600;color:var(--ink);margin-bottom:6px}
+  .qa-item p{font-size:14.5px;margin:0}
+
+  /* Proof quote */
+  .proof-banner{
+    background:linear-gradient(135deg,var(--brand-ink) 0%,var(--primary) 100%);
+    border-radius:16px;color:var(--white);padding:28px 30px;margin-top:18px;
+  }
+  .proof-banner h3{font-size:18px;font-weight:700;margin-bottom:14px;color:var(--white)}
+  .proof-banner .stats .stat{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16)}
+  .proof-banner .stat-n{
+    background:linear-gradient(115deg,color-mix(in srgb, var(--bk-primary-deep) 35%, white) 0%,color-mix(in srgb, var(--bk-primary) 10%, white) 28%,#fff 50%,color-mix(in srgb, var(--bk-primary) 20%, white) 72%,color-mix(in srgb, var(--bk-primary-deep) 45%, white) 100%);
+    -webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;color:transparent;
+  }
+  .proof-banner .stat-l{color:rgba(255,255,255,.82)}
+  .proof-banner p{color:rgba(255,255,255,.9);font-size:14.5px;margin-top:14px}
+
+  /* Body images */
+  .media-row{display:grid;grid-template-columns:1fr 250px;gap:22px;align-items:stretch;margin-bottom:6px}
+  .media-row.img-left{grid-template-columns:250px 1fr}
+  .media-row img{width:100%;height:100%;min-height:150px;max-height:210px;object-fit:cover;border-radius:13px;border:1px solid var(--line)}
+  @media(max-width:680px){
+    .media-row,.media-row.img-left{grid-template-columns:1fr}
+    .media-row img{height:170px;max-height:170px}
+    .media-row.img-left img{order:2}
+  }
+
+  /* Panel footer: subtle contact + continue */
+  .panel-footer{
+    display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;
+    margin-top:18px;padding:16px 20px;background:var(--paper);border:1px solid var(--line);
+    border-radius:14px;box-shadow:var(--shadow-soft);
+  }
+  .panel-contact{font-size:13px;color:var(--muted)}
+  .panel-contact a{color:var(--primary);text-decoration:none;font-weight:600}
+  .panel-contact a:hover{text-decoration:underline}
+  .next-btn{
+    appearance:none;border:1px solid var(--primary);background:transparent;cursor:pointer;
+    font-family:var(--head);font-size:13px;font-weight:600;color:var(--primary);
+    padding:10px 18px;border-radius:10px;transition:background .2s,color .2s;white-space:nowrap;
+  }
+  .next-btn:hover{background:var(--primary);color:var(--white)}
+
+  /* CTA */
+  .cta{
+    margin-top:26px;background:var(--paper);border:1.5px solid var(--primary);
+    border-radius:16px;padding:28px 30px;display:flex;flex-wrap:wrap;gap:18px;
+    align-items:center;justify-content:space-between;box-shadow:var(--shadow-soft);
+  }
+  .cta h2{font-size:20px;font-weight:700;color:var(--ink);margin-bottom:6px}
+  .cta p{font-size:15px;max-width:520px}
+  .cta-contact{background:var(--soft);border:1px solid var(--line);border-radius:13px;padding:16px 20px;min-width:250px}
+  .cta-name{font-size:15.5px;font-weight:700;color:var(--ink)}
+  .cta-role{font-size:13px;color:var(--muted);margin:2px 0 8px}
+  .cta-contact a{color:var(--primary);font-weight:600;text-decoration:none;font-size:14.5px;display:block}
+  .cta-contact a:hover{text-decoration:underline}
+  .cta-phone{font-size:14px;color:var(--body);margin-top:2px}
+
+  .footer{margin-top:30px;text-align:center;font-size:12.5px;color:var(--muted);line-height:1.7}
+  .footer img{height:16px;opacity:.85;display:block;margin:0 auto 10px}
+  .disclaimer{font-size:12px;color:var(--muted);margin-top:16px;line-height:1.6}
+
+  /* Reduced motion: turn off all animation and reveal all content. */
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    .reveal{opacity:1!important;transform:none!important;filter:none!important;transition:none}
+    .gleam-text{animation:none}
+    .glow{animation:none}
+    .hero-media img.hero-img{animation:none;transform:none}
+    .shine::after{display:none}
+  }
+</style>
+</head>
+<body>
+<div class="page"><div class="wrap">
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-top">
+      <img src="assets/placeholder.jpg" alt="Quis nostrud" />
+      <div class="shared-by">Pariatur excepteur <span class="placeholder">sint occaecat</span><br><span class="placeholder">cupidatat non</span></div>
+    </div>
+    <div class="eyebrow"><span class="placeholder">proident sunt culpa qui officia deserunt mollit anim id est laborum</span></div>
+    <h1 class="gleam-text">Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut.</h1>
+    <p class="hero-copy">
+      <span>Labore et dolore magna aliqua enim ad minim veniam quis <span class="nowrap">Nostrud</span> exercitation ullamco laboris.</span>
+      <span>Nisi aliquip ex ea commodo consequat duis aute irure in reprehenderit voluptate velit esse cillum fugiat nulla pariatur excepteur.</span>
+    </p>
+  </header>
+
+  <!-- Tabs -->
+  <nav class="tabs" aria-label="Exercitation ullamco">
+    <div class="tabs-inner">
+      <button class="tab-btn active" data-tab="overview">Sint occaecat</button>
+      <button class="tab-btn" data-tab="how">Cupidatat non proident</button>
+      <button class="tab-btn" data-tab="security">Sunt culpa</button>
+      <button class="tab-btn" data-tab="model">Qui officia deserunt</button>
+      <button class="tab-btn" data-tab="proof">Mollit anim id</button>
+    </div>
+  </nav>
+
+  <!-- TAB 1: Overview -->
+  <section class="panel active" id="overview">
+    <div class="card">
+      <span class="tag">Est laborum lorem ipsum dolor sit</span>
+      <h2>Amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut.</h2>
+      <div class="media-row">
+        <div>
+          <p>Labore et dolore magna aliqua enim ad minim veniam quis nostrud exercitation ullamco laboris nisi aliquip ex ea commodo consequat duis aute irure in reprehenderit voluptate velit esse cillum fugiat nulla pariatur excepteur sint.</p>
+          <p>Occaecat cupidatat non proident <span class="nowrap">Sunt</span> culpa qui officia deserunt mollit anim id est laborum lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua enim ad minim veniam quis.</p>
+          <p>Nostrud exercitation ullamco laboris nisi aliquip ex ea commodo consequat duis aute irure in reprehenderit voluptate velit esse cillum fugiat nulla pariatur excepteur sint occaecat cupidatat non proident sunt culpa qui officia deserunt mollit.</p>
+        </div>
+        <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='500' height='320'><rect width='100%25' height='100%25' fill='%23F2F5FB'/><rect x='1' y='1' width='498' height='318' fill='none' stroke='%23E6EAF2'/><text x='50%25' y='50%25' font-family='sans-serif' font-size='16' fill='%237A8299' text-anchor='middle' dominant-baseline='middle'>Anim id est</text></svg>laborum lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod
+      </div>
+      <h3>Tempor incididunt ut labore et dolore</h3>
+      <div class="grid-2">
+        <div class="mini"><h4>Magna aliqua enim ad minim</h4><p>Veniam quis nostrud exercitation ullamco laboris nisi aliquip ex ea commodo consequat duis aute irure in reprehenderit voluptate velit esse cillum fugiat nulla pariatur.</p></div>
+        <div class="mini"><h4>Excepteur sint occaecat cupidatat</h4><p>Non proident sunt culpa qui officia deserunt mollit anim id est laborum lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore.</p></div>
+        <div class="mini"><h4>Magna aliqua</h4><p>Enim ad <span class="nowrap">Minim</span> veniam quis nostrud exercitation ullamco laboris nisi aliquip ex ea commodo consequat duis aute irure in reprehenderit voluptate.</p></div>
+        <div class="mini"><h4>Velit esse</h4><p>Cillum fugiat nulla pariatur excepteur sint occaecat cupidatat non proident sunt culpa qui officia deserunt mollit anim id est laborum.</p></div>
+      </div>
+      <h3>Lorem ipsum dolor</h3>
+      <div class="stats">
+        <div class="stat"><div class="stat-n">000+</div><div class="stat-l">sit amet consectetur adipiscing elit.</div></div>
+        <div class="stat"><div class="stat-n">sed do</div><div class="stat-l">eiusmod tempor incididunt ut</div></div>
+        <div class="stat"><div class="stat-n">labore</div><div class="stat-l">et dolore magna aliqua</div></div>
+
+      </div>
+    </div>
+    <div class="panel-footer">
+      <div class="panel-contact">Enim? <span class="placeholder">ad minim</span> · <span class="placeholder">veniam quis</span> · <span class="placeholder">nostrud</span> · <span class="placeholder">exercitation</span></div>
+      <button class="next-btn" data-next="how">Ullamco laboris nisi aliquip</button>
+    </div>
+  </section>
+
+  <!-- TAB 2: How It Works -->
+  <section class="panel" id="how">
+    <div class="card">
+      <span class="tag">Ex ea commodo consequat</span>
+      <h2>Duis aute irure in reprehenderit <span class="nowrap">Voluptate</span> velit esse cillum fugiat nulla pariatur excepteur sint occaecat cupidatat non proident sunt culpa qui officia.</h2>
+      <p>Deserunt mollit anim id est laborum lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et <span class="nowrap">Dolore</span>magna aliqua enim ad minim veniam quis nostrud exercitation.</p>
+      <h3>Ullamco laboris nisi aliquip ex ea commodo</h3>
+      <div class="media-row img-left">
+        <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='500' height='320'><rect width='100%25' height='100%25' fill='%23F2F5FB'/><rect x='1' y='1' width='498' height='318' fill='none' stroke='%23E6EAF2'/><text x='50%25' y='50%25' font-family='sans-serif' font-size='16' fill='%237A8299' text-anchor='middle' dominant-baseline='middle'>Consequat duis aute</text></svg>irure in reprehenderit voluptate velit esse cillum fugiat nulla pariatur excepteur
+        <ul class="checks">
+          <li>Sint occaecat cupidatat non proident sunt culpa qui.</li>
+          <li>Officia deserunt mollit anim id est laborum lorem ipsum.</li>
+          <li>Dolor sit amet consectetur adipiscing elit sed do eiusmod.</li>
+          <li>Tempor incididunt ut labore et dolore magna aliqua.</li>
+        </ul>
+      </div>
+      <h3>Enim ad minim veniam</h3>
+      <div class="steps">
+        <div class="step"><p><b>Quis nostrud exercitation ullamco laboris nisi.</b> Aliquip ex ea commodo consequat duis.</p></div>
+        <div class="step"><p><b>Aute irure in reprehenderit voluptate</b> velit esse cillum fugiat.</p></div>
+        <div class="step"><p><b>Nulla pariatur excepteur sint</b> occaecat cupidatat non proident <span class="nowrap">Sunt</span> culpa.</p></div>
+        <div class="step"><p><b>Qui officia deserunt</b> mollit anim id est laborum.</p></div>
+        <div class="step"><p><b>Lorem ipsum dolor sit amet</b> consectetur adipiscing elit sed do.</p></div>
+      </div>
+      <h3>Eiusmod tempor incididunt ut labore et</h3>
+      <p>Dolore magna aliqua enim ad minim veniam quis nostrud exercitation ullamco laboris nisi aliquip ex ea.</p>
+      <div class="diagram">
+        <div class="diagram-title">Commodo consequat duis aute irure</div>
+        <div class="lanes">
+          <div class="lane left">
+            <h4>In reprehenderit voluptate velit</h4>
+            <ul>
+              <li>Esse cillum fugiat nulla</li>
+              <li>Pariatur excepteur sint occaecat</li>
+              <li>Cupidatat non proident sunt culpa qui</li>
+              <li>Officia deserunt mollit anim</li>
+            </ul>
+          </div>
+          <div class="lane right">
+            <h4>Id est laborum</h4>
+            <ul>
+              <li>Lorem ipsum dolor sit</li>
+              <li>Amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore</li>
+              <li>Et dolore magna aliqua enim ad</li>
+            </ul>
+          </div>
+        </div>
+        <div class="lane-sep">Minim veniam quis nostrud exercitation ullamco laboris nisi aliquip ex ea commodo consequat duis aute irure in reprehenderit voluptate.</div>
+      </div>
+    </div>
+    <div class="panel-footer">
+      <div class="panel-contact">Velit? <span class="placeholder">esse cillum</span> · <span class="placeholder">fugiat nulla</span> · <span class="placeholder">pariatur</span> · <span class="placeholder">excepteur</span></div>
+      <button class="next-btn" data-next="security">Sint occaecat cupidatat</button>
+    </div>
+  </section>
+
+  <!-- TAB 3: Security & Fit -->
+  <section class="panel" id="security">
+    <div class="card">
+      <span class="tag">Non proident</span>
+      <h2>Sunt culpa qui officia deserunt mollit anim id.</h2>
+      <div class="media-row">
+        <div>
+          <p>Est laborum lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua enim ad minim veniam quis nostrud exercitation ullamco laboris nisi aliquip ex ea commodo.</p>
+          <p>Consequat duis aute irure in reprehenderit voluptate velit esse cillum fugiat nulla pariatur excepteur sint occaecat cupidatat non proident sunt culpa qui officia.</p>
+        </div>
+        <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='500' height='320'><rect width='100%25' height='100%25' fill='%23F2F5FB'/><rect x='1' y='1' width='498' height='318' fill='none' stroke='%23E6EAF2'/><text x='50%25' y='50%25' font-family='sans-serif' font-size='16' fill='%237A8299' text-anchor='middle' dominant-baseline='middle'>Deserunt mollit anim</text></svg>id est laborum lorem ipsum dolor sit amet consectetur adipiscing elit
+      </div>
+      <h3>Sed do eiusmod</h3>
+      <ul class="checks">
+        <li>Tempor incididunt ut labore et dolore magna aliqua enim ad minim veniam quis.</li>
+        <li>Nostrud exercitation ullamco laboris nisi aliquip ex ea commodo consequat duis aute irure in reprehenderit.</li>
+        <li>Voluptate velit esse cillum fugiat nulla pariatur excepteur sint occaecat cupidatat non proident sunt culpa qui officia deserunt mollit anim id est.</li>
+        <li>Laborum lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua enim.</li>
+        <li>Ad minim veniam quis nostrud exercitation ullamco laboris nisi.</li>
+        <li>Aliquip ex ea commodo consequat duis aute irure in reprehenderit voluptate velit esse.</li>
+      </ul>
+      <h3>Cillum fugiat nulla pariatur excepteur sint</h3>
+      <div class="grid-2">
+        <div class="mini"><h4>Occaecat cupidatat</h4><p>Non proident sunt culpa qui officia deserunt mollit anim id est laborum lorem ipsum dolor sit.</p></div>
+        <div class="mini"><h4>Amet consectetur</h4><p>Adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua enim ad minim veniam quis.</p></div>
+        <div class="mini"><h4>Nostrud exercitation</h4><p>Ullamco laboris nisi aliquip ex ea commodo consequat duis aute irure in reprehenderit voluptate velit esse cillum fugiat nulla pariatur excepteur.</p></div>
+        <div class="mini"><h4>Sint occaecat cupidatat non proident</h4><p>Sunt culpa qui officia deserunt mollit anim <span class="nowrap">Id</span> est laborum lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt.</p></div>
+      </div>
+      <p class="disclaimer">Ut labore et dolore magna aliqua enim ad minim <span class="nowrap">Veniam</span> quis nostrud exercitation ullamco laboris nisi aliquip ex ea commodo consequat duis aute irure in reprehenderit voluptate velit esse cillum fugiat nulla pariatur excepteur sint occaecat cupidatat non proident sunt culpa qui officia deserunt mollit.</p>
+    </div>
+    <div class="panel-footer">
+      <div class="panel-contact">Anim? <span class="placeholder">id est</span> · <span class="placeholder">laborum lorem</span> · <span class="placeholder">ipsum</span> · <span class="placeholder">dolor</span></div>
+      <button class="next-btn" data-next="model">Sit amet consectetur adipiscing</button>
+    </div>
+  </section>
+
+  <!-- TAB 4: The Partnership Model -->
+  <section class="panel" id="model">
+    <div class="card">
+      <span class="tag">Elit sed</span>
+      <h2>Do eiusmod tempor incididunt ut labore et dolore magna aliqua.</h2>
+      <div class="media-row img-left">
+        <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='500' height='320'><rect width='100%25' height='100%25' fill='%23F2F5FB'/><rect x='1' y='1' width='498' height='318' fill='none' stroke='%23E6EAF2'/><text x='50%25' y='50%25' font-family='sans-serif' font-size='16' fill='%237A8299' text-anchor='middle' dominant-baseline='middle'>Enim ad minim</text></svg>veniam quis nostrud exercitation ullamco laboris nisi aliquip ex ea commodo consequat
+        <div>
+          <p>Duis aute irure in reprehenderit voluptate velit esse cillum fugiat nulla pariatur excepteur sint occaecat cupidatat non proident sunt culpa qui officia deserunt mollit anim id est laborum lorem ipsum dolor sit amet consectetur adipiscing elit.</p>
+          <p>Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua enim ad minim.</p>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="mini"><h4>Veniam quis nostrud exercitation</h4><p>Ullamco laboris nisi aliquip ex ea commodo consequat duis aute irure in reprehenderit <span class="nowrap">Voluptate</span> velit esse cillum fugiat nulla pariatur excepteur sint.</p></div>
+        <div class="mini"><h4>Occaecat cupidatat non</h4><p>Proident sunt culpa qui officia deserunt mollit anim id est laborum lorem.</p></div>
+      </div>
+      <h3>Ipsum dolor sit amet</h3>
+      <div class="steps">
+        <div class="step"><p><b>Consectetur adipiscing elit.</b> Sed do <span class="nowrap">Eiusmod</span> tempor incididunt ut labore et dolore magna aliqua enim ad minim.</p></div>
+        <div class="step"><p><b>Veniam quis nostrud.</b> Exercitation ullamco laboris nisi aliquip ex ea commodo consequat duis aute irure in reprehenderit voluptate velit esse cillum fugiat nulla pariatur.</p></div>
+      </div>
+      <h3>Excepteur sint occaecat cupidatat non proident</h3>
+      <div class="qa">
+        <div class="qa-item"><h4>Sunt culpa qui officia deserunt mollit anim id est?</h4><p>Laborum lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua enim ad.</p></div>
+        <div class="qa-item"><h4>Minim veniam quis nostrud exercitation ullamco?</h4><p>Laboris nisi aliquip ex ea commodo consequat duis aute irure in reprehenderit voluptate velit esse cillum fugiat nulla pariatur excepteur sint occaecat cupidatat non proident sunt culpa qui officia deserunt mollit anim id est laborum lorem ipsum.</p></div>
+        <div class="qa-item"><h4>Dolor sit amet consectetur adipiscing elit?</h4><p>Sed do eiusmod tempor incididunt ut labore <span class="nowrap">Et</span> dolore magna aliqua enim ad minim veniam quis nostrud exercitation ullamco laboris nisi aliquip ex ea commodo consequat duis aute irure.</p></div>
+        <div class="qa-item"><h4>In reprehenderit voluptate velit esse cillum fugiat?</h4><p>Nulla pariatur excepteur sint occaecat cupidatat non proident sunt culpa qui officia deserunt mollit anim id est laborum lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt.</p></div>
+      </div>
+      <h3>Ut labore et dolore</h3>
+      <p>Magna aliqua enim ad minim veniam quis nostrud exercitation ullamco laboris nisi aliquip ex ea commodo consequat duis aute irure in reprehenderit voluptate velit esse cillum fugiat nulla pariatur excepteur sint occaecat cupidatat non proident sunt culpa qui officia deserunt mollit anim id.</p>
+    </div>
+    <div class="panel-footer">
+      <div class="panel-contact">Est? <span class="placeholder">laborum lorem</span> · <span class="placeholder">ipsum dolor</span> · <span class="placeholder">sit</span> · <span class="placeholder">amet</span></div>
+      <button class="next-btn" data-next="proof">Consectetur adipiscing elit sed</button>
+    </div>
+  </section>
+
+  <!-- TAB 5: Proof & Next Step -->
+  <section class="panel" id="proof">
+    <div class="card">
+      <span class="tag">Do eiusmod</span>
+      <h2>Tempor incididunt ut labore et dolore magna aliqua enim ad minim veniam.</h2>
+      <div class="stats">
+        <div class="stat"><div class="stat-n">000+</div><div class="stat-l">quis nostrud exercitation ullamco laboris.</div></div>
+        <div class="stat"><div class="stat-n">nisi aliquip</div><div class="stat-l">ex ea commodo consequat</div></div>
+        <div class="stat"><div class="stat-n">duis</div><div class="stat-l">aute irure in reprehenderit</div></div>
+
+      </div>
+      <div class="proof-banner">
+        <h3>Voluptate velit esse cillum fugiat nulla pariatur</h3>
+        <div class="stats">
+          <div class="stat"><div class="stat-n">00</div><div class="stat-l">excepteur sint</div></div>
+          <div class="stat"><div class="stat-n">occaecat</div><div class="stat-l">cupidatat non proident sunt</div></div>
+          <div class="stat"><div class="stat-n">culpa qui</div><div class="stat-l">officia deserunt</div></div>
+          <div class="stat"><div class="stat-n">0</div><div class="stat-l">mollit</div></div>
+        </div>
+        <p>Anim id est laborum lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt.</p>
+      </div>
+      <h3>Ut labore et dolore magna aliqua</h3>
+      <div class="media-row">
+        <div>
+          <p>Enim ad minim veniam quis nostrud exercitation ullamco laboris nisi aliquip ex ea commodo consequat duis aute irure in reprehenderit voluptate velit esse cillum fugiat nulla pariatur excepteur sint occaecat cupidatat.</p>
+          <p>Non proident sunt culpa qui officia deserunt mollit anim id est laborum lorem.</p>
+        </div>
+        <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='500' height='320'><rect width='100%25' height='100%25' fill='%23F2F5FB'/><rect x='1' y='1' width='498' height='318' fill='none' stroke='%23E6EAF2'/><text x='50%25' y='50%25' font-family='sans-serif' font-size='16' fill='%237A8299' text-anchor='middle' dominant-baseline='middle'>Ipsum dolor sit</text></svg>amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut
+      </div>
+      <div class="steps">
+        <div class="step"><p><b>Labore et.</b> Dolore magna aliqua enim ad minim veniam quis nostrud exercitation ullamco laboris nisi aliquip ex.</p></div>
+        <div class="step"><p><b>Ea commodo consequat duis aute.</b> Irure in reprehenderit voluptate velit esse cillum fugiat nulla.</p></div>
+        <div class="step"><p><b>Pariatur excepteur sint.</b> Occaecat cupidatat non proident sunt culpa qui officia deserunt mollit anim id est laborum.</p></div>
+      </div>
+    </div>
+    <div class="cta">
+      <div>
+        <h2>Lorem ipsum dolor sit</h2>
+        <p>Amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua enim ad minim, <span class="placeholder">veniam quis</span> nostrud exercitation ullamco laboris nisi aliquip ex ea commodo consequat duis.</p>
+      </div>
+      <div class="cta-contact">
+        <div class="cta-name"><span class="placeholder">aute irure</span></div>
+        <div class="cta-role"><span class="placeholder">in reprehenderit</span></div>
+        <a href="#"><span class="placeholder">voluptate</span></a>
+        <div class="cta-phone"><span class="placeholder">velit</span></div>
+        <div class="cta-phone"><span class="placeholder">esse</span></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <img src="assets/placeholder.jpg" alt="Laboris nisi" />
+    Cillum fugiat nulla pariatur excepteur<br>
+    Sint occaecat cupidatat non <span class="placeholder">proident sunt</span>
+    <div class="disclaimer">Culpa qui officia deserunt mollit anim id est laborum lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua enim ad minim veniam.</div>
+  </footer>
+
+</div></div>
+
+<script>
+  const btns = document.querySelectorAll('.tab-btn');
+  const panels = document.querySelectorAll('.panel');
+  const tabsEl = document.querySelector('.tabs');
+
+  function showTab(id){
+    btns.forEach(b => b.classList.toggle('active', b.dataset.tab === id));
+    panels.forEach(p => p.classList.toggle('active', p.id === id));
+    const panel = document.getElementById(id);
+    const y = panel.getBoundingClientRect().top + window.scrollY - tabsEl.offsetHeight - 14;
+    window.scrollTo({top: Math.max(y, 0), behavior: 'auto'});
+  }
+
+  btns.forEach(btn => btn.addEventListener('click', () => showTab(btn.dataset.tab)));
+  document.querySelectorAll('.next-btn').forEach(btn =>
+    btn.addEventListener('click', () => showTab(btn.dataset.next))
+  );
+
+  /* ---------- Scroll reveal (blur into place) ----------
+     Auto-tags standard blocks so every generated brief inherits the motion
+     without hand-marking each element. Safety net reveals everything if the
+     observer is unavailable, so content is never trapped behind animation. */
+  (function(){
+    document.querySelectorAll('.hero,.proof-strip,.card,.panel-footer,.proof-banner,.cta')
+      .forEach(el => el.classList.add('reveal'));
+    function revealAll(){ document.querySelectorAll('.reveal').forEach(el => el.classList.add('in')); }
+    function revealInView(scope){ (scope||document).querySelectorAll('.reveal').forEach(el => {
+      if(el.getBoundingClientRect().top < (window.innerHeight||800)*0.92) el.classList.add('in'); }); }
+    try{
+      if('IntersectionObserver' in window){
+        const io = new IntersectionObserver((es)=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }),
+          {threshold:0.12, rootMargin:'0px 0px -6% 0px'});
+        document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+        requestAnimationFrame(()=>revealInView(document));
+        setTimeout(revealAll, 1600);
+      } else { revealAll(); }
+    }catch(e){ revealAll(); }
+    // when a tab opens, reveal its now-visible blocks
+    document.querySelectorAll('.tab-btn,.next-btn').forEach(b=>b.addEventListener('click',()=>{
+      const id=b.dataset.tab||b.dataset.next; const p=document.getElementById(id);
+      if(p) requestAnimationFrame(()=>revealInView(p));
+    }));
+  })();
+</script>
+</body>
+</html>

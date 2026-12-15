@@ -1,0 +1,8 @@
+.bk-faq { border: 1px solid var(--bk-border-line); border-radius: var(--bk-radius-md); background: var(--bk-surface-card); transition: border-color var(--bk-motion-duration-base); }
+.bk-faq + .bk-faq { margin-top: var(--bk-space-xs); }
+.bk-faq:hover, .bk-faq[open] { border-color: var(--bk-border-strong); }
+.bk-faq > summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: var(--bk-space-sm); padding: 12px 14px; font-family: var(--bk-font-head); font-weight: var(--bk-font-weight-semibold); color: var(--bk-text-title); font-size: var(--bk-font-size-small); border-radius: var(--bk-radius-md); }
+.bk-faq > summary::-webkit-details-marker { display: none; }
+.bk-faq > summary::after { content: "+"; font-weight: 400; font-size: 20px; color: var(--bk-text-muted-small); transition: transform var(--bk-motion-duration-base); }
+.bk-faq[open] > summary::after { transform: rotate(45deg); }
+.bk-faq > div { padding: 0 14px 14px; font-size: var(--bk-font-size-small); }

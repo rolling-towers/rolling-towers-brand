@@ -1,0 +1,38 @@
+/* Rung 2, Shape: one message per chart. The title states the measure, unit and scope. Charts are hand built SVG. */
+.bk-chart { background: var(--bk-surface-card); border: 1px solid var(--bk-border-line); border-radius: var(--bk-radius-md); padding: var(--bk-space-md); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--bk-space-sm); min-width: 0; }
+.bk-chart-title { font-family: var(--bk-font-head); font-weight: var(--bk-font-weight-bold); font-size: 16px; line-height: 1.3; color: var(--bk-text-title); }
+.bk-chart-sub { font-size: var(--bk-font-size-caption); color: var(--bk-text-muted-small); }
+.bk-chart-plot { position: relative; width: 100%; height: var(--bk-chart-h, clamp(190px, 30vw, 270px)); }
+.bk-chart-plot svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.bk-chart .bk-c-grid { stroke: var(--bk-data-chart-grid); stroke-width: 1; }
+.bk-chart .bk-c-axis { fill: var(--bk-data-chart-axis); font-family: var(--bk-font-mono); font-size: 10.5px; }
+.bk-chart .bk-c-line { fill: none; stroke: var(--bk-m); stroke-width: var(--bk-data-chart-stroke); stroke-linejoin: round; stroke-linecap: round; transition: d var(--bk-data-chart-transition) var(--bk-motion-ease-glide), stroke var(--bk-data-chart-transition); }
+.bk-chart .bk-c-area { fill: color-mix(in srgb, var(--bk-m) 9%, transparent); stroke: none; transition: d var(--bk-data-chart-transition) var(--bk-motion-ease-glide), fill var(--bk-data-chart-transition); }
+.bk-chart .bk-c-compare { fill: none; stroke: var(--bk-data-comparison); stroke-width: var(--bk-data-chart-stroke-compare); transition: d var(--bk-data-chart-transition) var(--bk-motion-ease-glide), opacity var(--bk-data-chart-transition); }
+.bk-chart .bk-c-avg { fill: none; stroke: var(--bk-data-average); stroke-width: var(--bk-data-chart-stroke-compare); stroke-dasharray: 4 4; }
+.bk-chart .bk-c-point { fill: var(--bk-surface-card); stroke: var(--bk-m); stroke-width: 2; transition: cx var(--bk-data-chart-transition), cy var(--bk-data-chart-transition), stroke var(--bk-data-chart-transition); }
+.bk-chart .bk-c-bar { fill: var(--bk-m); transition: height var(--bk-data-chart-transition) var(--bk-motion-ease-glide), y var(--bk-data-chart-transition) var(--bk-motion-ease-glide), width var(--bk-data-chart-transition) var(--bk-motion-ease-glide), fill var(--bk-data-chart-transition); }
+.bk-chart .bk-c-bar--compare { fill: var(--bk-data-comparison); }
+.bk-chart .bk-c-cross { stroke: var(--bk-data-chart-label); stroke-width: 1; stroke-dasharray: 4 4; opacity: var(--bk-data-chart-crosshair-opacity); pointer-events: none; }
+.bk-chart .bk-c-pin { fill: var(--bk-surface-card); stroke: var(--bk-data-event); stroke-width: 1.5; }
+.bk-chart .bk-c-pin-n { fill: var(--bk-data-event); font-family: var(--bk-font-mono); font-size: 9.5px; font-weight: 600; text-anchor: middle; }
+.bk-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: var(--bk-font-size-caption); color: var(--bk-text-muted-small); }
+.bk-legend-item { display: inline-flex; align-items: center; gap: 6px; }
+.bk-legend-mark { width: 18px; height: 0; border-top: 2px solid var(--bk-m); }
+.bk-legend-mark--compare { border-top-color: var(--bk-data-comparison); }
+.bk-legend-mark--avg { border-top: 2px dashed var(--bk-data-average); }
+.bk-chart-tip { position: absolute; z-index: 5; pointer-events: none; background: var(--bk-surface-card); border: 1px solid var(--bk-border-line); border-radius: var(--bk-radius-sm); box-shadow: var(--bk-shadow-lift); padding: 8px 10px; font-size: 12.5px; min-width: 130px; opacity: 0; transition: opacity var(--bk-motion-duration-fast); }
+.bk-chart-tip.is-on { opacity: 1; }
+.bk-chart-tip b { font-family: var(--bk-font-head); color: var(--bk-text-title); display: block; margin-bottom: 3px; }
+.bk-chart-tip span { display: flex; justify-content: space-between; gap: 12px; font-variant-numeric: tabular-nums; }
+.bk-events { margin: 0; padding: 0; list-style: none; display: grid; gap: 3px; font-size: var(--bk-font-size-caption); color: var(--bk-text-muted-small); }
+.bk-events--reserve { min-height: 72px; align-content: start; }
+.bk-events b { font-family: var(--bk-font-mono); color: var(--bk-data-event); margin-right: 6px; }
+.bk-spark { width: 84px; height: 24px; overflow: visible; }
+.bk-spark path { fill: none; stroke: var(--bk-m, var(--bk-measure-volume-strong)); stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
+/* On phones, reserve two lines for the subtitle and the legend so a lens change never moves what is below. */
+@media (max-width: 560px) { .bk-chart-sub { min-height: 3em; } .bk-chart-title { min-height: 2.6em; } .bk-legend { min-height: 44px; align-content: flex-start; } }
+
+/* Bare chart (Jose, 2026-12-02): no box around the chart; it sits on the section. The measure tiles above it are the filter. */
+.bk-chart--bare { background: none; border: 0; padding: 0; border-radius: 0; }
+.bk-chart--bare .bk-c-area { fill: color-mix(in srgb, var(--bk-m) 14%, transparent); }

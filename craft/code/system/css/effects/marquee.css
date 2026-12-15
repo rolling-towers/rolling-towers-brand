@@ -1,0 +1,5 @@
+/* Logo marquee. Story only. Duplicate the track content once so the loop is seamless. Pauses on hover and focus. */
+.bk-marquee { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, var(--bk-white) 8%, var(--bk-white) 92%, transparent); mask-image: linear-gradient(90deg, transparent, var(--bk-white) 8%, var(--bk-white) 92%, transparent); }
+.bk-marquee-track { display: flex; gap: var(--bk-space-3xl); width: max-content; align-items: center; animation: bk-marq var(--bk-motion-duration-marquee) linear infinite; animation-play-state: var(--bk-motion-loop); }
+.bk-marquee:hover .bk-marquee-track, .bk-marquee:focus-within .bk-marquee-track { animation-play-state: paused; }
+@keyframes bk-marq { to { transform: translateX(-50%); } }

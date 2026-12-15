@@ -1,0 +1,9 @@
+/* Quotes: a real person's words, set in a legible handwritten face so they read as said, not as marketing copy.
+   Font: var(--bk-font-quote) (SIL Open Font License), self hosted from fonts/quote-font.woff2, or Google Fonts family=var(--bk-font-quote):wght@400.
+   Chosen by Jose 2026-12-02 (the case story case story). Status: pending approval in tokens/core/type.json. */
+.bk-quote { margin: 0; display: grid; gap: var(--bk-space-sm); max-width: 1040px; }
+.bk-quote blockquote { margin: 0; font-family: var(--bk-font-quote); font-weight: 400; font-size: clamp(19px, 1.6vw, 23px); line-height: 1.45; color: var(--bk-text-title); text-wrap: pretty; }
+.bk-quote blockquote i { font-style: normal; }
+.bk-quote figcaption { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; }
+.bk-quote-who { font-family: var(--bk-font-head); font-weight: var(--bk-font-weight-bold); font-size: var(--bk-font-size-lead); color: var(--bk-char-a-strong); }
+.bk-quote-where { font-size: var(--bk-font-size-small); color: var(--bk-text-muted-small); }
