@@ -1,0 +1,28 @@
+/* =====================================================================
+   BRAND TOKENS: the only file to edit.
+   Put your own colors and fonts here. Everything else in the kit
+   (tints, gradients, glass, shadows, dark mode, motion color) is
+   calculated from these 9 colors and 4 fonts.
+   The grays below are placeholders so the kit renders before the swap.
+   ===================================================================== */
+:root {
+  /* COLORS: 9 to fill */
+  --brand-primary:  #4B5563; /* Main brand color. Buttons, links, active states. Needs 4.5:1 against white */
+  --brand-ink:      #2B3040; /* All titles. A deep version of the brand hue, never pure black */
+  --brand-accent:   #5F7880; /* Second color. Live dots, progress lines, success, one side of each gradient */
+  --brand-accent-2: #7C7090; /* Third color. Used rarely: one card, one glow, one chart series */
+  --brand-neutral:  #444A58; /* Body text. Dark gray tinted toward the primary. Needs 7:1 against the page */
+  --brand-page:     #FAFAF9; /* Page background. A soft near white, never flat white */
+  --brand-night:    #15171E; /* Dark mode page and dark bands. The primary hue at 8 to 12% lightness */
+  --brand-warn:     #946200; /* Warning */
+  --brand-danger:   #B23A48; /* Negative only: errors, risk. Never decoration */
+
+  /* FONTS: 4 to fill (load the font files in the page as usual) */
+  --brand-font-head:  system-ui, sans-serif;               /* Titles, buttons, labels, numbers. A geometric sans, weights 500 to 700 */
+  --brand-font-text:  system-ui, sans-serif;               /* Reading text. A soft humanist sans, weights 400 to 700 */
+  --brand-font-mono:  ui-monospace, monospace;             /* Small readouts, day counters, sources */
+  --brand-font-quote: "Segoe Print", "Bradley Hand", cursive; /* Real quotes only. A thin handwritten face, weight 300 */
+}
+
+/* Optional: override any calculated value below, for example
+   :root { --bk-glow: #9CC8F0; }                                         */
