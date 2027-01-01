@@ -177,9 +177,9 @@
   {
     "role": "warn",
     "css": "--bk-warn",
-    "value": "#B07A10",
-    "status": "package default, proposed",
-    "origin": "craft swap layer"
+    "value": "#946200",
+    "status": "kit default 2027-01-01, proposed",
+    "origin": "kit/tokens/brand-tokens.css. 4.70:1 on cream; replaces the craft default #B07A10, 3.34:1 on cream"
   },
   {
     "role": "bad",

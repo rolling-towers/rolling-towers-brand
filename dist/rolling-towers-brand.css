@@ -26,7 +26,7 @@
   --bk-ink-muted: #8E837B; /* derived 2026-12-14, proposed: Walnut hue, lightness 52%, 18 px and larger only */
   --bk-ink-muted-strong: #766960; /* derived 2026-12-14, proposed: Walnut hue, lightness 42%, 5.30:1 on white */
   --bk-ink-chart: #4C443E; /* derived 2026-12-14, proposed: Walnut hue, lightness 27% */
-  --bk-warn: #B07A10; /* package default, proposed: craft swap layer */
+  --bk-warn: #946200; /* kit default 2027-01-01, proposed: kit/tokens/brand-tokens.css. 4.70:1 on cream; replaces the craft default #B07A10, 3.34:1 on cream */
   --bk-bad: #B83A50; /* package default, proposed: craft swap layer */
   --bk-char-brand-soft: #93C46E; /* approved 2026-11-29: Moss: the brand itself on dark surfaces */
   --bk-char-a-strong: #665C99; /* derived 2026-12-14, proposed: Client brands we serve (violet) */
