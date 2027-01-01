@@ -23,5 +23,21 @@
     "ruling": "Adopt the General Branding Package v1.0 as the Rolling Towers craft (layout, glass, motion, components, briefs, websites, QA). Fonts and colors come only from the identity through the swap layer.",
     "status": "proposed",
     "files": "craft/, tokens/"
+  },
+  {
+    "id": "R-004",
+    "date": "2027-01-01",
+    "by": "Jose",
+    "ruling": "Adopt the white-label style kit received 2027-01-01 (kit/) as the build style for new Rolling Towers pages, filled with the Rolling Towers tokens, and manual/index.html as the brand manual. Published briefs stay on craft/ until each is next updated. A page loads kit/ or craft/, never both.",
+    "status": "proposed, approved when Jose merges the v1.1 brand manual pull request",
+    "files": "kit/, manual/, tokens/"
+  },
+  {
+    "id": "R-005",
+    "date": "2027-01-01",
+    "by": "Jose",
+    "ruling": "Rolling Towers changes to the style kit: replace the ripple field (small marks) with a very subtle living current; make the tile lights softer and more spread out; make glass 10 to 15% more transparent. Applied as 46% white fill from 58%, tile light 15% from 34%, current at 26% strength.",
+    "status": "approved",
+    "files": "manual/src/overrides.css"
   }
 ]
