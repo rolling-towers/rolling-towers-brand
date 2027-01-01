@@ -1,0 +1,21 @@
+{
+  "company_line": "Rolling Towers builds and runs consumer brands that sell in the United States, and helps other companies do the same.",
+  "options": {"teal": {"accent": "@accent", "accent-2": "@accent-2"}, "ochre": {"accent": "@accent-2", "accent-2": "@accent"}},
+  "decisions": [
+    {"id": "style", "name": "Style kit", "title": "Which style do new pages use?", "why": "The repo holds two: the December craft package and this newer kit. They share class names, so a page can load only one.", "options": [
+      ["kit", "This kit, from now on", "Briefs already published stay on the December package until each is next updated.", "use the new kit for new pages; existing briefs stay as they are"],
+      ["craft", "Keep the December package", "This manual stays as a reference only.", "keep the December craft package"]]},
+    {"id": "second", "name": "Second color", "title": "What is the second color?", "why": "Selecting one repaints the page, so you can judge it on the gradients and tiles.", "options": [
+      ["teal", "Teal moss", "Close to the logo green. Calm, and ochre stays as the rare third color.", "teal moss second, warm ochre third"],
+      ["ochre", "Warm ochre", "More contrast with the green. Warmer and more visible.", "warm ochre second, teal moss third"]]},
+    {"id": "quote", "name": "Quote face", "title": "How do real quotes look?", "why": "Both samples are in the type section.", "options": [
+      ["work", "Work Sans", "One family everywhere. Nothing new to load.", "Work Sans"],
+      ["caveat", "Caveat, handwritten", "Sets a person's words apart from ours.", "Caveat"]]},
+    {"id": "values", "name": "Derived colors", "title": "Approve the supporting colors?", "why": "They cover walnut titles, the warm grays, the client, partner and marketplace colors, and a darker warning color. The old warning color was too light to read on cream.", "options": [
+      ["yes", "Approve them all", "They become official in version 1.1.", "approve all proposed colors and walnut titles"],
+      ["no", "Keep them as proposed", "Say in the notes which ones to change.", "keep them proposed, see notes"]]},
+    {"id": "voice", "name": "Voice and company line", "title": "Is this how the company speaks?", "why": "The line and the three writing habits are my draft. Nothing approved covered them.", "options": [
+      ["yes", "Approve the line and the habits", "Or paste your own wording in the notes.", "approve the company line and the writing habits"],
+      ["no", "Leave the voice out for now", "The manual ships with the house rules only.", "leave voice out of 1.1"]]}
+  ]
+}
