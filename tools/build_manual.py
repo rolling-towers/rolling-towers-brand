@@ -18,7 +18,7 @@ v = lambda role: t[role]['value']
 
 # kit token -> role in tokens/rolling-towers.json
 COLORS = [('primary', 'primary', 'Deep moss', 'Buttons, links, active states'), ('ink', 'brand-ink', 'Walnut', 'Titles'),
-          ('accent', 'accent', 'Second color', 'Live dots, progress, second light'), ('accent-2', 'accent-2', 'Third color', 'One card, one glow, used rarely'),
+          ('accent', 'accent', 'Teal moss, second color', 'Live dots, progress, second light'), ('accent-2', 'accent-2', 'Warm ochre, third color', 'One card, one glow, used rarely'),
           ('neutral', 'ink-body', 'Walnut gray', 'Reading text, lines'), ('page', 'chalk', 'Cream paper', 'Background'),
           ('night', 'dark', 'Soil', 'Dark mode and dark bands'), ('warn', 'warn', 'Warning', 'Needs attention'), ('danger', 'bad', 'Danger', 'Errors and risk only')]
 FONTS = [('head', 'font-head'), ('text', 'font-text'), ('mono', 'font-mono'), ('quote', 'font-quote')]
@@ -52,25 +52,19 @@ def cr(a, b): x, y = sorted([lum(a), lum(b)], reverse=True); return (x + .05) / 
 def rgb(h): return ', '.join(str(int(h[i:i+2], 16)) for i in (1, 3, 5))
 def swatch(bg, name, value, status, use, key=None):
     ok = status.startswith('approved'); hexa = f'<span data-hex="{key}">{value}</span>' if key else value
-    return f'<div><i style="background:{bg}"></i><b>{name}</b><code>{hexa}' + ('' if key in ('accent', 'accent-2') else f'<br>RGB {rgb(value)}') + f'</code><p>{use}</p><span class="rt-st{"" if ok else " p"}">{"Approved" if ok else "Proposed"}</span></div>'
+    return f'<div><i style="background:{bg}"></i><b>{name}</b><code>{hexa}' + f'<br>RGB {rgb(value)}' + f'</code><p>{use}</p>' + ('' if ok else '<span class="rt-st p">Proposed</span>') + '</div>'
 approved = ''.join(swatch(c, n, c, 'approved', u) for n, c, u in [
     ('Deep moss', idn['light']['accent'], 'Accent on light: the top tower, buttons, links'), ('Walnut', idn['light']['neutral'], 'Logo and titles on light'),
     ('Cream paper', idn['light']['background'], 'Page on light'), ('Moss', idn['dark']['accent'], 'Accent on dark, and the glow in gradients'),
     ('Cream', idn['dark']['neutral'], 'Logo and titles on dark'), ('Soil', idn['dark']['background'], 'Page on dark, dark bands')])
-proposed = ''.join(swatch(f'var(--brand-{k})', n, v(r), t[r]['status'], u, k) for k, r, n, u in COLORS if not t[r]['status'].startswith('approved'))
+support = ''.join(swatch(f'var(--brand-{k})', n, v(r), t[r]['status'], u, k) for k, r, n, u in COLORS if t[r]['status'] != 'approved 2026-11-29')
 derived = ''.join(f'<span><i style="background:var(--bk-{k})"></i>--bk-{k}</span>' for k in 'primary-light primary-deep glow tint-1 tint-2 tint-3 meta line line-strong accent-text card'.split())
 page, soil = v('chalk'), v('dark')
 pairs = [('Walnut on cream', v('brand-ink'), page, 'Titles'), ('Walnut gray on cream', v('ink-body'), page, 'Reading text'), ('Deep moss on cream', v('primary'), page, 'Links'),
          ('White on deep moss', '#FFFFFF', v('primary'), 'Buttons'), ('Cream on soil', idn['dark']['neutral'], soil, 'Titles at night'), ('Moss on soil', idn['dark']['accent'], soil, 'Links at night'),
          ('Warning on cream', v('warn'), page, 'Notes'), ('Danger on cream', v('bad'), page, 'Errors'), ('Teal moss on cream', v('accent'), page, 'Fills and icons; small text uses the darker mix'), ('Warm ochre on cream', v('accent-2'), page, 'Fills and icons; small text uses the darker mix')]
 contrast = ''.join(f'<tr><td>{n}</td><td>{cr(a, b):.2f} to 1</td><td>{u}</td></tr>' for n, a, b, u in pairs)
-opts = {n: {k: v(r[1:]) for k, r in o.items()} for n, o in content['options'].items()}
-decs = ''
-for i, d in enumerate(content['decisions']):
-    o = ''.join(f'<label class="o" for="d-{d["id"]}-{k}"><input type="radio" name="{d["id"]}" id="d-{d["id"]}-{k}" value="{k}" data-say="{html.escape(say)}"{" checked" if j == 0 else ""}><span>{a}<small>{b}</small></span></label>' for j, (k, a, b, say) in enumerate(d['options']))
-    decs += f'<fieldset data-name="{d["name"]}"><legend>{d["title"]}</legend><p>{d["why"]}</p><div>{o}</div></fieldset>'
-
-CHAPTERS = [('scope', 'General'), ('logo', 'Logo'), ('color', 'Color'), ('type', 'Type'), ('voice', 'Voice'), ('gradients', 'Light and color'), ('glass', 'Glass'), ('motion', 'Motion'), ('components', 'Parts'), ('in-use', 'In use'), ('decisions', 'Decisions')]
+CHAPTERS = [('scope', 'General'), ('logo', 'Logo'), ('color', 'Color'), ('type', 'Type'), ('voice', 'Voice'), ('gradients', 'Light and color'), ('glass', 'Glass'), ('motion', 'Motion'), ('components', 'Parts'), ('in-use', 'In use')]
 
 # the kit's manual: reuse its live chapters as they are
 m = (kit / 'brand-manual.html').read_text()
@@ -103,13 +97,13 @@ style = m[m.index('<style>') + 7:m.index('</style>')]
 kit_css = (kit / 'css/brand-system.css').read_text(); kit_js = (kit / 'js/brand-system.js').read_text()
 m_css = style[style.index('/* page-only styles of the manual */'):]
 arrow = '<svg class="bk-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>'
-fill = {'@ARROW@': arrow, '@APPROVED@': approved, '@PROPOSED@': proposed, '@DERIVED@': derived, '@CONTRAST@': contrast, '@TEAL@': v('accent'), '@OCHRE@': v('accent-2'), '@LINE@': content['company_line'], '@DECISIONS@': decs,
+fill = {'@ARROW@': arrow, '@APPROVED@': approved, '@SUPPORT@': support, '@DERIVED@': derived, '@CONTRAST@': contrast, '@LINE@': content['company_line'],
         '@CHAPTERS@': ''.join(f'<label><input type="radio" name="chapter" id="fb-{i}" value="{i}" data-name="{n}"{" checked" if k == 0 else ""}><span>{n}</span></label>' for k, (i, n) in enumerate(CHAPTERS))}
 def part(n):
     s = (src / n).read_text()
     for k, x in fill.items(): s = s.replace(k, x)
     return s
-links = ''.join(f'<a href="#{a}">{b}</a>' for a, b in [('logo', 'Logo'), ('color', 'Color'), ('type', 'Type'), ('voice', 'Voice'), ('gradients', 'Light'), ('glass', 'Glass'), ('motion', 'Motion'), ('components', 'Parts'), ('in-use', 'In use'), ('rules', 'Rules'), ('decisions', 'Decisions'), ('feedback', 'Feedback')])
+links = ''.join(f'<a href="#{a}">{b}</a>' for a, b in [('logo', 'Logo'), ('color', 'Color'), ('type', 'Type'), ('voice', 'Voice'), ('gradients', 'Light'), ('glass', 'Glass'), ('motion', 'Motion'), ('components', 'Parts'), ('in-use', 'In use'), ('rules', 'Rules'), ('feedback', 'Feedback')])
 go = re.search(r'<button class="m-round" id="m-go".*?</button>', m, re.S).group(0)
 th = re.search(r'<button class="m-round" type="button" data-bk-theme.*?</button>', m, re.S).group(0)
 nav = f'<nav class="bk-nav" id="m-nav" aria-label="Manual"><a href="#logo" aria-label="Rolling Towers"><span class="rt-l rt-auto rt-nav"></span></a><div class="bk-nav-links">{links}</div><div class="m-end">{th}<div style="position:relative">{go}<div class="bk-menu m-sheet">{links}</div></div></div></nav>'
@@ -117,7 +111,7 @@ keep = (src / 'keep-fields.html').read_text()
 fav = 'data:image/svg+xml,' + urllib.parse.quote(read('identity/png/app-icons/favicon.svg'))
 out = f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Rolling Towers brand manual</title>
-<meta name="claude:search" content="The live Rolling Towers brand manual, also called a brand book or style guide. Shows the logo and its rules, moss and walnut colors, Work Sans type, writing voice, gradients, glass, motion, ready parts and sample applications. A last section collects five open decisions into a reply to copy. Light and dark modes.">
+<meta name="claude:search" content="The live Rolling Towers brand manual, also called a brand book or style guide. Shows the logo and its rules, moss and walnut colors, Work Sans type, writing voice, gradients, glass, motion, ready parts and sample applications. A feedback form at the end saves comments to the page. Light and dark modes.">
 <meta name="robots" content="noindex"><link rel="icon" type="image/svg+xml" href="{fav}">
 <style>
 {fonts_css}
@@ -134,7 +128,6 @@ out = f'''<!DOCTYPE html>
 {part('back.html').replace('<section class="bk-sec" id="use">', rules + '<section class="bk-sec" id="use">', 1)}
 {part('feedback.html')}
 </main>
-<script type="application/json" id="rt-options">{json.dumps(opts)}</script>
 <script>
 {kit_js}
 </script>
@@ -151,7 +144,7 @@ s = s.replace('href="tokens/brand-tokens.css"', 'href="brand-tokens.css"').repla
 s = s.replace('<link rel="stylesheet" href="../kit/css/brand-system.css">', '<link rel="stylesheet" href="../kit/css/brand-system.css"><link rel="stylesheet" href="brand-overrides.css">')
 assert s.count('bk-ripple') == 1 and 'brand-overrides' in s
 s = s.replace('bk-ripple', 'bk-current bk-quiet')
-s = s.replace('<!-- 1. Load the brand fonts here. 2. Fill tokens/brand-tokens.css. 3. Replace the sample text. -->', '<!-- Rolling Towers starter: tokens, logo and font are set. Replace the sample text. -->\n<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">')
+s = s.replace('<!-- 1. Load the brand fonts here. 2. Fill tokens/brand-tokens.css. 3. Replace the sample text. -->', '<!-- Rolling Towers starter: tokens, logo and font are set. Replace the sample text. -->\n<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">')
 n = s.count('<b style="font:700 16px var(--bk-head);color:var(--bk-title)">Logo</b>'); assert n == 1
 s = s.replace('<b style="font:700 16px var(--bk-head);color:var(--bk-title)">Logo</b>', '<picture class="rt-logo"><img src="../identity/svg/lockup-horizontal-light.svg" alt="Rolling Towers" width="150"><img src="../identity/svg/lockup-horizontal-dark.svg" alt="" width="150"></picture>')
 s = s.replace('<style>', '<style>.rt-logo img+img,[data-theme=dark] .rt-logo img:first-child{display:none}[data-theme=dark] .rt-logo img+img{display:block}', 1)

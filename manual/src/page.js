@@ -1,16 +1,7 @@
 {
   const $=(q,e=document)=>e.querySelector(q),$$=(q,e=document)=>[...e.querySelectorAll(q)],html=document.documentElement;
-  const OPT=JSON.parse($('#rt-options').textContent);
-  const use=n=>{const o=OPT[n];for(const k in o){html.style.setProperty('--brand-'+k,o[k]);$$(`[data-hex="${k}"]`).forEach(e=>e.textContent=o[k])}$$('[data-opt]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.opt===n))};
-  $$('[data-opt]').forEach(b=>b.onclick=()=>{use(b.dataset.opt);const r=$('#d-second-'+b.dataset.opt);if(r){r.checked=true;reply()}});
   const say=(b,t)=>{const o=b.dataset.o||(b.dataset.o=b.textContent);b.textContent=t;setTimeout(()=>b.textContent=o,1600)};
   const copy=(b,t)=>navigator.clipboard.writeText(t).then(()=>say(b,'Copied'),()=>{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}a.remove();say(b,ok?'Copied':'Select and copy')});
-  function reply(){
-    const rows=$$('#rt-form fieldset').map((f,i)=>{const r=$('input:checked',f);return `${i+1}. ${f.dataset.name}: ${r?r.dataset.say:'not decided'}`});
-    const n=$('#rt-note').value.trim();
-    $('#rt-reply').textContent='Rolling Towers brand 1.1, my decisions:\n'+rows.join('\n')+(n?'\nNotes: '+n:'');
-  }
-  $('#rt-form').addEventListener('change',e=>{if(e.target.name==='second')use(e.target.value);reply()});$('#rt-form').onsubmit=e=>e.preventDefault();$('#rt-note').oninput=reply;reply();
   document.addEventListener('click',e=>{
     const c=e.target.closest('.m-copy');if(c)copy(c,c.parentElement.querySelector('pre').textContent);
     const r=e.target.closest('[data-m-replay]');if(r){const s=r.closest('.m-ef').querySelector('.m-stage'),g=$('[data-bk-guided]',s);if(g){const n=g.cloneNode(true);[...n.children].forEach(x=>x.classList.remove('is-in'));g.replaceWith(n);BK.init(s)}else BK.replay(s)}

@@ -2,17 +2,17 @@
 :root {
   --brand-primary: #4E7A3A; /* approved 2026-11-29 */
   --brand-ink: #3B2A1E; /* approved 2026-11-29 */
-  --brand-accent: #367D65; /* derived 2026-12-14, proposed */
-  --brand-accent-2: #9B6B3B; /* derived 2026-12-14, proposed */
-  --brand-neutral: #574B42; /* derived 2026-12-14, proposed */
+  --brand-accent: #367D65; /* approved 2027-01-01 */
+  --brand-accent-2: #9B6B3B; /* approved 2027-01-01 */
+  --brand-neutral: #574B42; /* approved 2027-01-01 */
   --brand-page: #F7F2E8; /* approved 2026-11-29 */
   --brand-night: #16130F; /* approved 2026-11-29 */
-  --brand-warn: #946200; /* kit default 2027-01-01, proposed */
-  --brand-danger: #B83A50; /* package default, proposed */
+  --brand-warn: #946200; /* approved 2027-01-01 */
+  --brand-danger: #B83A50; /* approved 2027-01-01 */
   --brand-font-head: "Work Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --brand-font-text: "Work Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --brand-font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  --brand-font-quote: "Work Sans", -apple-system, sans-serif;
+  --brand-font-quote: "Caveat", "Segoe Print", "Bradley Hand", cursive;
 }
 /* Identity colors that the kit would otherwise calculate. The longer selectors win over the kit, which loads later. */
 html:root { --bk-glow: #93C46E; }

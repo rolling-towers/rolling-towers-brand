@@ -35,5 +35,6 @@ for p in ['manual/README.md', 'manual/index.html', 'manual/src/content.json']:
 for p in ['front.html', 'back.html', 'page.css', 'feedback.html']:
     x = [h for h in re.findall(r'#[0-9a-fA-F]{3,8}\b(?=[;\s"\'),}])', (root / 'manual/src' / p).read_text()) if h.lower() != '#fff']
     if x: fail.append(f'raw color in manual/src/{p}: {x}')
+if 'proposed' in (root / 'tokens/rolling-towers.json').read_text(): print('Note: some values are still proposed')
 print('\n'.join(fail) or 'All checks pass')
 sys.exit(1 if fail else 0)

@@ -1,5 +1,5 @@
 /* Rolling Towers changes to the style kit (ruling R-005). Load after kit/css/brand-system.css.
-   1. Glass is 12 points more transparent.  2. Tile lights are softer and wider.  3. The ripple field is replaced by a quiet living current. */
+   1. Glass is 12 points more transparent.  2. Tile lights are softer and wider.  3. The ripple field is replaced by a quiet living current.  4. Quotes suit Caveat. */
 html:root:not([data-theme="dark"]) { --bk-glass: rgb(255 255 255 / .46); --bk-glass-hi: rgb(255 255 255 / .5); --bk-glass-lo: rgb(255 255 255 / .22); }
 html[data-theme="dark"], .bk .bk-deep { --bk-glass: rgb(255 255 255 / .05); --bk-glass-hi: rgb(255 255 255 / .13); --bk-glass-lo: rgb(255 255 255 / .05); }
 
@@ -20,3 +20,5 @@ html[data-theme="dark"], .bk .bk-deep { --bk-glass: rgb(255 255 255 / .05); --bk
   -webkit-mask-image: linear-gradient(transparent, #000 32%, #000 68%, transparent); mask-image: linear-gradient(transparent, #000 32%, #000 68%, transparent);
 }
 [data-theme="dark"] .bk .bk-current.bk-quiet > canvas, .bk .bk-deep .bk-current.bk-quiet > canvas { opacity: .3; }
+
+.bk .bk-quote blockquote { font-weight: 400; font-size: clamp(25px, 2.5vw, 31px); line-height: 1.25; }
