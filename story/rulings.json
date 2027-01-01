@@ -21,7 +21,55 @@
     "date": "2026-12-14",
     "by": "Jose",
     "ruling": "Adopt the General Branding Package v1.0 as the Rolling Towers craft (layout, glass, motion, components, briefs, websites, QA). Fonts and colors come only from the identity through the swap layer.",
-    "status": "proposed",
+    "status": "approved 2027-01-01 for pages already built on craft/; new pages follow R-004",
     "files": "craft/, tokens/"
+  },
+  {
+    "id": "R-004",
+    "date": "2027-01-01",
+    "by": "Jose",
+    "ruling": "Adopt the white-label style kit received 2027-01-01 (kit/) as the build style for new Rolling Towers pages, filled with the Rolling Towers tokens, and manual/index.html as the brand manual. Published briefs stay on craft/ until each is next updated. A page loads kit/ or craft/, never both.",
+    "status": "approved",
+    "files": "kit/, manual/, tokens/"
+  },
+  {
+    "id": "R-005",
+    "date": "2027-01-01",
+    "by": "Jose",
+    "ruling": "Rolling Towers changes to the style kit: replace the ripple field (small marks) with a very subtle living current; make the tile lights softer and more spread out; make glass 10 to 15% more transparent. Applied as 46% white fill from 58%, tile light 15% from 34%, current at 26% strength.",
+    "status": "approved",
+    "files": "manual/src/overrides.css"
+  },
+  {
+    "id": "R-006",
+    "date": "2027-01-01",
+    "by": "Jose",
+    "ruling": "Second color is teal moss #367D65. Warm ochre #9B6B3B is the third color, used rarely.",
+    "status": "approved",
+    "files": "tokens/"
+  },
+  {
+    "id": "R-007",
+    "date": "2027-01-01",
+    "by": "Jose",
+    "ruling": "Real quotes are set in Caveat, a handwritten face. Only for the words of a real person. Replaces Work Sans for quotes.",
+    "status": "approved",
+    "files": "tokens/, manual/"
+  },
+  {
+    "id": "R-008",
+    "date": "2027-01-01",
+    "by": "Jose",
+    "ruling": "All supporting colors are approved, including walnut titles and the warning color #946200. The craft default warning #B07A10 is retired: 3.34:1 on cream.",
+    "status": "approved",
+    "files": "tokens/"
+  },
+  {
+    "id": "R-009",
+    "date": "2027-01-01",
+    "by": "Jose",
+    "ruling": "Company line: \"Rolling Towers builds and runs consumer brands that sell in the United States, and helps other companies do the same.\" Writing habits: say the result first; give the number and its source; say what is not known.",
+    "status": "approved",
+    "files": "manual/src/"
   }
 ]
